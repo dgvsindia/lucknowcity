@@ -48,7 +48,7 @@ collections:
       - { label: "Main photo (image URL)", name: image, widget: string, required: false, hint: "Direct image link, e.g. https://example.com/photo.jpg (must end in .jpg / .png / .webp)" }
       - { label: "More photos (image URLs)", name: gallery, widget: list, required: false, hint: "Add one image URL per row", field: { label: "Image URL", name: image, widget: string } }
       - { label: "Short description (1-2 lines)", name: about, widget: text, required: false }
-      - { label: "Full description (## Heading, - bullet, **bold**)", name: description, widget: text, required: false }
+      - { label: "Full description (select text and click the LINK button to add a hyperlink)", name: description, widget: markdown, required: false, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list] }
       - { label: "Phone", name: phone, widget: string, required: false }
       - { label: "WhatsApp number (with 91)", name: whatsapp, widget: string, required: false }
       - { label: "Full address", name: address, widget: string, required: false }
@@ -95,7 +95,7 @@ collections:
       - { label: "Cover image alt text", name: cover_alt, widget: string, required: false }
       - { label: "Short excerpt (shown on blog list)", name: excerpt, widget: text, required: false }
       - { label: "Tags", name: tags, widget: list, required: false }
-      - { label: "Post content", name: body, widget: markdown, hint: "Use headings (H2/H3), lists, links and images (image URL)." }
+      - { label: "Post content", name: body, widget: markdown, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], hint: "To add a link: select the text, click the link button (or Ctrl+K) and paste the URL. Images: use an image URL." }
       - { label: "Hide (draft)", name: draft, widget: boolean, default: false, required: false }
 
   # ------------------------------------------------ PAGES
@@ -108,7 +108,7 @@ collections:
     slug: "{{slug}}"
     fields:
       - { label: Title, name: title, widget: string }
-      - { label: Content, name: body, widget: text }
+      - { label: Content, name: body, widget: markdown, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list] }
 
   # ------------------------------------------------ SETTINGS
   - name: settings

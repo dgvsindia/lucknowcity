@@ -1,4 +1,5 @@
 /* LucknowCity.in front-end (ported from Blogger theme) */
+var LC_PIN='<svg class="lc-pin" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#e85d04" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>';
 /* ===== Rating system (works with the Firebase module script above) =====
    Data model in Firestore: collection "ratings", one document per Blogger
    post id, e.g. ratings/1234567890123456789 => { sum: <number>, count: <int> }.
@@ -450,7 +451,7 @@ function buildCard(b){
     '<div class="bcard-thumb">'+thumb+'<span class="'+(b.open?'badge-open':'badge-closed')+'">'+(b.open?'Open':'Closed')+'</span></div>'+
     '<div class="bcard-body"><div class="bcard-cat">'+lcEsc(b.cat)+'</div>'+
     '<div class="bcard-name">'+lcEsc(b.name)+'</div>'+
-    '<div class="bcard-area">📍 '+lcEsc(b.area)+'</div>'+
+    '<div class="bcard-area">'+LC_PIN+' '+lcEsc(b.area)+'</div>'+
     (b.ev?'<div class="bcard-date">'+LC_CAL+'<span>'+lcEsc(b.date||'Date coming soon')+'</span></div>':'<div class="bcard-stars">'+lcStarsInner(b)+'</div>')+
     (tags?'<div class="bcard-tags">'+tags+'</div>':'')+
     '<div class="bcard-actions" onclick="event.stopPropagation()">'+call+map+
@@ -634,7 +635,7 @@ function filterByArea(area){
   activeArea=area;lcSearching=false;
   var filtered=BIZ.filter(function(b){return b.area===area;});
   var html='<div style="background:#fff5f0;border:1.5px solid #fddccc;border-radius:12px;padding:12px 16px;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">'+
-    '<div style="font-size:.88rem;color:#333">📍 Showing <b style="color:#e85d04">'+filtered.length+' listing'+(filtered.length!==1?'s':'')+'</b> in <b style="color:#e85d04">'+lcEsc(area)+'</b></div>'+
+    '<div style="font-size:.88rem;color:#333">'+LC_PIN+' Showing <b style="color:#e85d04">'+filtered.length+' listing'+(filtered.length!==1?'s':'')+'</b> in <b style="color:#e85d04">'+lcEsc(area)+'</b></div>'+
     '<button onclick="clearAreaFilter()" style="background:#e85d04;color:#fff;border:none;padding:6px 14px;border-radius:7px;font-size:.76rem;font-weight:700;cursor:pointer">✕ Show All Areas</button></div>';
   if(!filtered.length){
     html+='<div style="text-align:center;padding:50px 20px;color:#aaa"><div style="font-size:2.5rem;margin-bottom:10px">🔍</div><div style="font-weight:600;color:#333;margin-bottom:4px">No listings in '+lcEsc(area)+' yet</div><div style="font-size:.84rem">Try a nearby area or <a href="#" style="color:#e85d04" onclick="clearAreaFilter();return false">view all listings</a></div></div>';
@@ -728,7 +729,7 @@ function openDet(key){
   $('detBody').innerHTML=
     (b.img?'<div class="det-img"><img src="'+lcEsc(b.img)+'" alt="" onerror="this.parentElement.style.display=\'none\'"></div>':'')+
     '<div class="det-row"><div class="det-emo">'+(b.img?'<img src="'+lcEsc(b.img)+'" alt="" onerror="this.style.display=\'none\'">':b.e)+'</div>'+
-    '<div><div class="det-cat">'+lcEsc(b.cat)+'</div><div class="det-name">'+lcEsc(b.name)+'</div><div class="det-loc">📍 '+lcEsc(b.area)+', Lucknow</div></div></div>'+
+    '<div><div class="det-cat">'+lcEsc(b.cat)+'</div><div class="det-name">'+lcEsc(b.name)+'</div><div class="det-loc">'+LC_PIN+' '+lcEsc(b.area)+', Lucknow</div></div></div>'+
     '<div class="det-chips">'+(b.ev?evChips:'<span class="dchip '+(b.open?'oc':'cc')+'">'+(b.open?'Open Now':'Closed')+'</span>')+
     (b.ev?'':b.r>0?'<span class="dchip">★ '+b.r+' Rating</span><span class="dchip">'+Number(b.rc).toLocaleString()+' Ratings</span>':'<span class="dchip" style="background:#fff5f0;color:#e85d04;border-color:#fddccc">🆕 New Listing</span>')+tagChips+'</div>'+
     (about?'<div class="det-about">'+lcEsc(about)+'</div>':'')+
@@ -755,7 +756,7 @@ function openRat(key){
   }else{
     var st='';for(var i=1;i<=5;i++){st+='<span class="bstar" id="bs'+i+'" onclick="pickStar('+i+')" onmouseenter="hovStar('+i+')" onmouseleave="unhovStar()">★</span>';}
     $('pRate').innerHTML='<div style="font-size:.95rem;font-weight:700;margin-bottom:3px">'+lcEsc(b.name)+'</div>'+
-      '<div style="font-size:.74rem;color:#aaa;margin-bottom:16px">📍 '+lcEsc(b.area)+', Lucknow</div>'+
+      '<div style="font-size:.74rem;color:#aaa;margin-bottom:16px">'+LC_PIN+' '+lcEsc(b.area)+', Lucknow</div>'+
       '<div class="big-stars">'+st+'</div><div class="star-lbl" id="starLbl"></div>'+
       '<textarea class="rev-ta" id="revTxt" maxlength="500" placeholder="Tell others what you liked (optional)..."></textarea>'+
       '<input class="name-in" id="revName" maxlength="60" placeholder="Your name (optional)"/>'+

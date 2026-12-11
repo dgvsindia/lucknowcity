@@ -76,3 +76,35 @@ footer{padding-left:var(--gap);padding-right:var(--gap)}
 .bl-body code{background:#f3f3f3;padding:1px 5px;border-radius:5px;font-size:.92em}
 .bl-tags{margin-top:26px}
 .bl-share{margin:20px 0 34px;align-items:center}
+
+/* ---------- 5. LISTING: address / timings info boxes ---------- */
+.cp-post .cp-top{align-items:flex-start;gap:16px}
+.cp-meta{flex:1 1 340px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.cp-meta-item{display:flex;align-items:center;gap:13px;background:#fff;border:1px solid #f1e2d8;border-radius:16px;padding:11px 15px;box-shadow:0 2px 10px rgba(232,93,4,.05)}
+.cp-meta-ic{flex:0 0 42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#fff3ea,#ffdfc8);color:#e85d04;display:flex;align-items:center;justify-content:center}
+.cp-post .cp-meta-ic svg.cpi{width:21px;height:21px;flex:none}
+.cp-meta-tx{flex:1;min-width:0}
+.cp-meta-tx small{display:block;font-size:10.5px;letter-spacing:.7px;text-transform:uppercase;color:#a0a0a0;font-weight:700;margin-bottom:1px}
+.cp-meta-tx b{display:block;font-size:14.5px;color:#222;font-weight:700;line-height:1.4;word-break:break-word}
+.cp-meta-tx b a{color:#c94e00;text-decoration:none}
+.cp-state{flex:none;font-size:11px;font-weight:800;padding:4px 11px;border-radius:999px;letter-spacing:.3px}
+.cp-state.open{background:#e7f8ec;color:#16803c}
+.cp-state.closed{background:#eee;color:#666}
+.cp-state.paid{background:#fff1e6;color:#c94e00}
+.cp-post .cp-actions{flex:0 1 auto}
+
+/* links inside listing description */
+.cp-desc a,.single-page a{color:#e85d04;font-weight:600}
+.cp-desc ol,.cp-desc ul{padding-left:22px}
+.cp-desc blockquote{margin:14px 0;padding:10px 16px;border-left:4px solid #e85d04;background:#fff8f4;border-radius:0 10px 10px 0}
+.cp-desc img{max-width:100%;border-radius:12px}
+
+/* ---------- 6. LOCATION PIN on cards ---------- */
+.lc-pin{vertical-align:-2px;margin-right:2px;flex:none}
+
+/* ---------- 7. CARD SIZE (desktop / tablet only, phones keep their own layout) ---------- */
+@media (min-width:641px){
+  .bcard{min-width:293px;flex:0 0 293px}
+  .bgrid{grid-template-columns:repeat(auto-fill,minmax(293px,1fr))}
+}
+.bcard-thumb{height:200px}

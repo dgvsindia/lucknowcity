@@ -229,6 +229,8 @@ const ICON = {
   clock: '<svg class="cpi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
 };
 
+const PIN_SM = '<svg class="lc-pin" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#e85d04" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>';
+
 /* card used on category pages (same markup as the Blogger theme's postCard) */
 function serverCard(l) {
   const url = `/listing/${l.slug}/`;
@@ -241,7 +243,7 @@ function serverCard(l) {
   <div class="bcard-body">
     <div class="bcard-cat">${esc(l.cat)}</div>
     <a class="bcard-name" href="${url}">${esc(l.title)}</a>
-    <div class="bcard-area">📍 ${esc(l.area)}</div>
+    <div class="bcard-area">${PIN_SM} ${esc(l.area)}</div>
     <div class="bcard-stars lc-srv-rating"><span class="bcard-rcnt" style="font-weight:600">New</span></div>
     <p class="bcard-snip">${esc(snip)}</p>
     <a class="btn-more" href="${url}">View Details</a>
@@ -292,8 +294,12 @@ function listingPage(l) {
   if (l.website && safeUrl(l.website)) actions.push(`<a class="cp-btn cp-btn-line" href="${esc(l.website)}" target="_blank" rel="noopener nofollow">${ICON.globe} Website</a>`);
 
   const addrBits = l.address || `${l.area}, Lucknow`;
-  const hoursLine = l.hours ? `<div class="cp-addr">${ICON.clock}<span>${esc(l.hours)}</span></div>` : '';
-  const evLine = isEvent && l.date ? `<div class="cp-addr">${ICON.clock}<span><b>${esc(l.date)}</b> · ${l.free ? 'Free entry' : 'Ticketed'}</span></div>` : '';
+  const metaItems = [];
+  metaItems.push(`<div class="cp-meta-item"><span class="cp-meta-ic">${ICON.pin}</span><div class="cp-meta-tx"><small>Address</small><b>${esc(addrBits)}</b></div></div>`);
+  if (l.hours) metaItems.push(`<div class="cp-meta-item"><span class="cp-meta-ic">${ICON.clock}</span><div class="cp-meta-tx"><small>Timings</small><b>${esc(l.hours)}</b></div>${isEvent ? '' : (l.open === false ? '<span class="cp-state closed">Closed</span>' : '<span class="cp-state open">Open</span>')}</div>`);
+  if (isEvent && l.date) metaItems.push(`<div class="cp-meta-item"><span class="cp-meta-ic">${ICON.clock}</span><div class="cp-meta-tx"><small>Event date</small><b>${esc(l.date)}</b></div><span class="cp-state ${l.free ? 'open' : 'paid'}">${l.free ? 'Free entry' : 'Ticketed'}</span></div>`);
+  if (phone) metaItems.push(`<div class="cp-meta-item"><span class="cp-meta-ic">${ICON.phone}</span><div class="cp-meta-tx"><small>Phone</small><b><a href="tel:${esc(phone)}">${esc(l.phone)}</a></b></div></div>`);
+  const hoursLine = '', evLine = '';
 
   const infoCards = [];
   infoCards.push(`<div class="cp-card"><h4>${ICON.star} Rating</h4><div class="cp-score"><div class="cp-score-num">★</div><div class="cp-score-txt"><b>Visitor reviews</b><span><a href="#reviews" style="color:#e85d04;font-weight:600">Rate &amp; review ↓</a></span></div></div></div>`);
@@ -302,7 +308,7 @@ function listingPage(l) {
 
   const chips = l.tags.length ? `<div class="cp-facilities">${l.tags.map((t) => `<span class="cp-chip">${ICON.check}${esc(t)}</span>`).join('')}</div>` : '';
   const lead = l.about ? `<p class="cp-lead">${esc(l.about)}</p>` : '';
-  const desc = l.description ? `<div class="cp-desc">${md(l.description)}</div>` : '';
+  const desc = l.description ? `<div class="cp-desc">${mdBlog(l.description, 3)}</div>` : '';
 
   const post = `${adBlock(l)}
 <div class="single-post">
@@ -316,7 +322,7 @@ function listingPage(l) {
   <div class="post-body">
     <div class="cp-post">
 ${hero}
-      <div class="cp-top"><div class="cp-addr">${ICON.pin}<span>${esc(addrBits)}</span></div><div class="cp-actions">${actions.join('')}</div></div>
+      <div class="cp-top"><div class="cp-meta">${metaItems.join('')}</div><div class="cp-actions">${actions.join('')}</div></div>
       ${hoursLine}${evLine}
       <div class="cp-info">${infoCards.join('')}</div>
       ${chips}${lead}${desc}
@@ -385,8 +391,8 @@ function searchPage() {
 }
 
 function staticPage(p) {
-  const main = `<div class="single-page"><h1>${esc(p.title)}</h1><div class="post-body">${md(p.body)}</div></div>`;
-  return layout({ title: `${p.title} | LucknowCity.in`, desc: trunc(strip(md(p.body)), 155) || p.title, canonical: `/${p.slug}/`, body: shell(main) });
+  const main = `<div class="single-page"><h1>${esc(p.title)}</h1><div class="post-body">${mdBlog(p.body, 2)}</div></div>`;
+  return layout({ title: `${p.title} | LucknowCity.in`, desc: trunc(strip(mdBlog(p.body, 2)), 155) || p.title, canonical: `/${p.slug}/`, body: shell(main) });
 }
 
 function homePage() {
@@ -404,10 +410,10 @@ function homePage() {
 
 
 /* ------------------------------------------------------------------ blog */
-function mdBlog(src) {
+function mdBlog(src, base = 2) {
   const inline = (t) => esc(t)
     .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (m, a, u) => { u = u.replace(/&amp;/g, '&'); return /^(https?:\/\/|\/)/i.test(u) ? `<img src="${esc(u)}" alt="${a}" loading="lazy">` : ''; })
-    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, a, u) => { u = u.replace(/&amp;/g, '&'); return safeUrl(u) ? `<a href="${esc(u)}"${/^https?:/i.test(u) ? ' rel="noopener"' : ''}>${a}</a>` : a; })
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, a, u) => { u = u.replace(/&amp;/g, '&'); return safeUrl(u) ? `<a href="${esc(u)}"${/^https?:/i.test(u) && !u.includes('lucknowcity.in') ? ' target="_blank" rel="noopener"' : ''}>${a}</a>` : a; })
     .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
     .replace(/(^|[^*\w])\*([^*\s][^*]*?)\*(?!\*)/g, '$1<i>$2</i>')
     .replace(/(^|[^\w])_([^_\s][^_]*?)_(?=[^\w]|$)/g, '$1<i>$2</i>')
@@ -418,7 +424,7 @@ function mdBlog(src) {
     const ln = L[i]; let m;
     if (!ln.trim()) { i++; continue; }
     if (/^```/.test(ln)) { const b = []; i++; while (i < L.length && !/^```/.test(L[i])) { b.push(L[i]); i++; } i++; out.push(`<pre><code>${esc(b.join('\n'))}</code></pre>`); continue; }
-    if ((m = ln.match(/^(#{1,4})\s+(.*)$/))) { const n = Math.max(2, m[1].length); out.push(`<h${n}>${inline(m[2])}</h${n}>`); i++; continue; }
+    if ((m = ln.match(/^(#{1,4})\s+(.*)$/))) { const n = Math.min(6, Math.max(base, m[1].length + base - 2)); out.push(`<h${n}>${inline(m[2])}</h${n}>`); i++; continue; }
     if (/^(-{3,}|\*{3,})\s*$/.test(ln)) { out.push('<hr>'); i++; continue; }
     if (/^>/.test(ln)) { const b = []; while (i < L.length && /^>/.test(L[i])) { b.push(L[i].replace(/^>\s?/, '')); i++; } out.push(`<blockquote>${inline(b.join(' '))}</blockquote>`); continue; }
     if (/^\s*[-*+]\s+/.test(ln)) { const it = []; while (i < L.length && /^\s*[-*+]\s+/.test(L[i])) { it.push(L[i].replace(/^\s*[-*+]\s+/, '')); i++; } out.push('<ul>' + it.map((t) => `<li>${inline(t)}</li>`).join('') + '</ul>'); continue; }
