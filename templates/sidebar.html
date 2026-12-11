@@ -1,0 +1,161 @@
+<div class='sb-gap'>
+      <!-- WEATHER -->
+      <div class='w-card'>
+        <div class='w-city'>📍 Lucknow, Uttar Pradesh</div>
+        <div class='w-top'>
+          <div class='w-temp' id='wTemp'>32&#176;C</div>
+          <div class='w-icon' id='wIcon'>&#9925;</div>
+        </div>
+        <div class='w-desc' id='wDesc'>Partly Cloudy &#183; Feels like 36&#176;C</div>
+        <div class='w-row'>
+          <div class='w-stat'><div class='w-si'>💧</div><div class='w-sv' id='wHum'>68%</div><div class='w-sl'>Humidity</div></div>
+          <div class='w-div'></div>
+          <div class='w-stat'><div class='w-si'>💨</div><div class='w-sv' id='wWind'>14km/h</div><div class='w-sl'>Wind</div></div>
+          <div class='w-div'></div>
+          <div class='w-stat'><div class='w-si'>🕐</div><div class='w-sv' id='wTime'>&#8212;</div><div class='w-sl'>Time</div></div>
+        </div>
+      </div>
+
+      <!-- BROWSE CATEGORIES -->
+      <div class='sb-card'>
+        <div class='sb-head'>🔗 Browse Categories</div>
+        <div id='sbCats'></div>
+      </div>
+
+      <!-- TRENDING -->
+      <div class='sb-card'>
+        <div class='sb-head'>🔥 Trending in Lucknow</div>
+        <div class='trend-item' onclick='search(&apos;Best Biryani Lucknow&apos;)'><span class='t-rank'>1</span><span class='t-text'>Best Biryani Lucknow</span><span class='t-hot'>HOT</span></div>
+        <div class='trend-item' onclick='search(&apos;Hotels Gomti Nagar&apos;)'><span class='t-rank'>2</span><span class='t-text'>Hotels in Gomti Nagar</span><span class='t-hot'>HOT</span></div>
+        <div class='trend-item' onclick='search(&apos;Doctor Hazratganj&apos;)'><span class='t-rank'>3</span><span class='t-text'>Doctor near Hazratganj</span><span class='t-arr'>&#8250;</span></div>
+        <div class='trend-item' onclick='search(&apos;AC Repair&apos;)'><span class='t-rank'>4</span><span class='t-text'>AC Repair Same Day</span><span class='t-arr'>&#8250;</span></div>
+        <div class='trend-item' onclick='search(&apos;Chikankari&apos;)'><span class='t-rank'>5</span><span class='t-text'>Chikankari Shopping</span><span class='t-arr'>&#8250;</span></div>
+        <div class='trend-item' onclick='search(&apos;College&apos;)'><span class='t-rank'>6</span><span class='t-text'>College Admission 2025</span><span class='t-hot'>HOT</span></div>
+      </div>
+
+      <!-- TOP RATED -->
+      <div class='sb-card'>
+        <div class='sb-head'>🏆 Top Rated This Week</div>
+        <div id='sbTopRated'></div>
+      </div>
+
+      <!-- CITY SPOTLIGHT -->
+      <div class='spotlight'>
+        <div class='sl-head'>🌟 Lucknow Highlights</div>
+        <div class='sl-item'><div class='sl-num'>🍢</div><div class='sl-info'><div class='sl-title'>Tunday Kababi</div><div class='sl-sub'>Aminabad &#183; Since 1905</div></div><span class='sl-badge'>Must Try</span></div>
+        <div class='sl-item'><div class='sl-num'>🏛&#65039;</div><div class='sl-info'><div class='sl-title'>Bara Imambara</div><div class='sl-sub'>Old Lucknow &#183; Heritage</div></div><span class='sl-badge'>Iconic</span></div>
+        <div class='sl-item'><div class='sl-num'>🌹</div><div class='sl-info'><div class='sl-title'>Hazratganj Market</div><div class='sl-sub'>Central Lucknow</div></div><span class='sl-badge'>Shopping</span></div>
+        <div class='sl-item'><div class='sl-num'>🎓</div><div class='sl-info'><div class='sl-title'>CMS World Record</div><div class='sl-sub'>Mahanagar &#183; 60K+ Students</div></div><span class='sl-badge'>Landmark</span></div>
+      </div>
+
+      <!-- LATEST REVIEWS -->
+      <div class='sb-card'>
+        <div class='sb-head'>&#11088; Latest Reviews</div>
+        <div class='rfi' onclick='search(&apos;Tunday Kababi&apos;)'><div class='rfi-top'><span class='rfi-name'>Rahul S.</span><span class='rfi-stars'>&#9733;&#9733;&#9733;&#9733;&#9733;</span></div><div class='rfi-biz'>Tunday Kababi</div><div class='rfi-text'>Galouti kebabs literally melt in your mouth!</div></div>
+        <div class='rfi' onclick='search(&apos;City Montessori School&apos;)'><div class='rfi-top'><span class='rfi-name'>Vikram A.</span><span class='rfi-stars'>&#9733;&#9733;&#9733;&#9733;&#9733;</span></div><div class='rfi-biz'>City Montessori School</div><div class='rfi-text'>Fantastic school. My child grew so much here.</div></div>
+        <div class='rfi' onclick='search(&apos;Hyatt Regency Lucknow&apos;)'><div class='rfi-top'><span class='rfi-name'>Anjali S.</span><span class='rfi-stars'>&#9733;&#9733;&#9733;&#9733;&#9733;</span></div><div class='rfi-biz'>Hyatt Regency Lucknow</div><div class='rfi-text'>Breathtaking views. Impeccable service.</div></div>
+        <div class='rfi' onclick='search(&apos;Wahid Biryani&apos;)'><div class='rfi-top'><span class='rfi-name'>Amit R.</span><span class='rfi-stars'>&#9733;&#9733;&#9733;&#9733;&#9733;</span></div><div class='rfi-biz'>Wahid Biryani</div><div class='rfi-text'>Best biryani in the city, hands down!</div></div>
+      </div>
+
+      <!-- OPEN NOW -->
+      <div class='sb-card'>
+        <div class='sb-head' style='color:#15803d'>🟢 Open Right Now</div>
+        <div class='on-item' onclick='search(&apos;Tunday Kababi&apos;)'><div class='on-dot'></div><span class='on-name'>Tunday Kababi</span><span class='on-cat'>Restaurant</span></div>
+        <div class='on-item' onclick='search(&apos;Sahara Hospital&apos;)'><div class='on-dot'></div><span class='on-name'>Sahara Hospital</span><span class='on-cat'>Hospital</span></div>
+        <div class='on-item' onclick='search(&apos;City Montessori School&apos;)'><div class='on-dot'></div><span class='on-name'>City Montessori</span><span class='on-cat'>School</span></div>
+        <div class='on-item' onclick='search(&apos;Hyatt Regency Lucknow&apos;)'><div class='on-dot'></div><span class='on-name'>Hyatt Regency</span><span class='on-cat'>Hotel</span></div>
+        <div class='on-item' onclick='search(&apos;Looks Salon&apos;)'><div class='on-dot'></div><span class='on-name'>Looks Salon</span><span class='on-cat'>Salon</span></div>
+        <div class='on-item' onclick='search(&apos;FixIt Lucknow&apos;)'><div class='on-dot'></div><span class='on-name'>FixIt Lucknow</span><span class='on-cat'>Services</span></div>
+      </div>
+
+      <!-- ADVERTISE -->
+      <div class='promo'>
+        <div class='promo-ico'>📣</div>
+        <div class='promo-title'>Advertise on LucknowCity</div>
+        <div class='promo-sub'>Reach 22,000+ monthly visitors. Featured listings and banner ads.</div>
+        <button class='promo-btn' onclick='toast(&apos;Our team will contact you soon!&apos;)'>Get Featured &#8594;</button>
+      </div>
+
+      <!-- TIPS -->
+      <div class='sb-card'>
+        <div class='sb-head'>💡 Lucknow Insider Tips</div>
+        <div class='tip'><div class='tip-tag'>Food</div><div class='tip-txt'>Try Basket Chaat at Hazratganj &#8212; a Lucknow specialty you won&#39;t find anywhere else.</div></div>
+        <div class='tip'><div class='tip-tag'>Shopping</div><div class='tip-txt'>Chikankari? Head to Aminabad for authentic work at wholesale prices.</div></div>
+        <div class='tip'><div class='tip-tag'>Transport</div><div class='tip-txt'>Lucknow Metro runs 6 AM&#8211;10 PM. Fastest way across MG Road.</div></div>
+        <div class='tip'><div class='tip-tag'>Health</div><div class='tip-txt'>SGPGI and RML have free OPD. Book online to skip long queues.</div></div>
+      </div>
+
+      <!-- AD BANNER SLOT -->
+      <div class='sb-adbanner'>
+        <div class='sb-adbanner-icon'>📢</div>
+        <div class='sb-adbanner-label'>Advertisement</div>
+        <div class='sb-adbanner-size'>300 &#215; 250 &#8212; Ad Space</div>
+        <div style='font-size:0.72rem;color:#ddd;margin-top:4px'>Contact us to place your ad here</div>
+      </div>
+
+      <!-- EXPLORE AREAS -->
+      <div class='sb-card'>
+        <div class='sb-head'>📍 Explore Areas</div>
+        <div class='area-qlinks'>
+          <div class='aql-item' onclick='goArea(\&apos;Hazratganj\&apos;)'><span class='aql-name'>🏛&#65039; Hazratganj</span><span class='aql-cnt'>240+</span></div>
+          <div class='aql-item' onclick='goArea(\&apos;Gomti Nagar\&apos;)'><span class='aql-name'>🌳 Gomti Nagar</span><span class='aql-cnt'>310+</span></div>
+          <div class='aql-item' onclick='goArea(\&apos;Aliganj\&apos;)'><span class='aql-name'>🏘&#65039; Aliganj</span><span class='aql-cnt'>180+</span></div>
+          <div class='aql-item' onclick='goArea(\&apos;Mahanagar\&apos;)'><span class='aql-name'>🎓 Mahanagar</span><span class='aql-cnt'>150+</span></div>
+          <div class='aql-item' onclick='goArea(\&apos;Aminabad\&apos;)'><span class='aql-name'>🛍&#65039; Aminabad</span><span class='aql-cnt'>290+</span></div>
+          <div class='aql-item' onclick='goArea(\&apos;Indira Nagar\&apos;)'><span class='aql-name'>🏥 Indira Nagar</span><span class='aql-cnt'>200+</span></div>
+          <div class='aql-item' onclick='goArea(\&apos;Chowk\&apos;)'><span class='aql-name'>🍽&#65039; Chowk</span><span class='aql-cnt'>175+</span></div>
+          <div class='aql-item' onclick='goArea(\&apos;Alambagh\&apos;)'><span class='aql-name'>🏗&#65039; Alambagh</span><span class='aql-cnt'>130+</span></div>
+          <div class='aql-item' onclick='goArea(\&apos;Rajajipuram\&apos;)'><span class='aql-name'>🌆 Rajajipuram</span><span class='aql-cnt'>95+</span></div>
+          <div class='aql-item' onclick='goArea(\&apos;Vikas Nagar\&apos;)'><span class='aql-name'>🏢 Vikas Nagar</span><span class='aql-cnt'>85+</span></div>
+        </div>
+      </div>
+
+      <!-- QUICK STATS -->
+      <div class='sb-stats'>
+        <div class='sb-stats-title'>📊 Directory Stats</div>
+        <div class='sb-stat-row'><span class='sb-stat-label'>Total Businesses</span><span class='sb-stat-val'>3,200+</span></div>
+        <div class='sb-stat-row'><span class='sb-stat-label'>Areas Covered</span><span class='sb-stat-val'>200</span></div>
+        <div class='sb-stat-row'><span class='sb-stat-label'>Categories</span><span class='sb-stat-val'>12</span></div>
+        <div class='sb-stat-row'><span class='sb-stat-label'>Reviews</span><span class='sb-stat-val'>18,400+</span></div>
+        <div class='sb-stat-row'><span class='sb-stat-label'>Monthly Visitors</span><span class='sb-stat-val'>22K+</span></div>
+        <div class='sb-stat-row'><span class='sb-stat-label'>Avg Rating</span><span class='sb-stat-val'>4.6 &#9733;</span></div>
+      </div>
+
+      <!-- SECOND AD BANNER -->
+      <div class='sb-adbanner' style='min-height:280px'>
+        <div class='sb-adbanner-icon'>📣</div>
+        <div class='sb-adbanner-label'>Advertisement</div>
+        <div class='sb-adbanner-size'>300 &#215; 280 &#8212; Ad Space</div>
+        <div style='font-size:0.72rem;color:#ddd;margin-top:4px'>Google AdSense Ready</div>
+      </div>
+
+      <!-- REGISTER YOUR BIZ -->
+      <div class='sb-card' style='overflow:hidden'>
+        <div style='background:linear-gradient(135deg,#e85d04,#ff8c42);padding:20px;text-align:center;color:#fff'>
+          <div style='font-size:1.8rem;margin-bottom:8px'>🏪</div>
+          <div style='font-size:0.88rem;font-weight:800;margin-bottom:5px'>List Your Business</div>
+          <div style='font-size:0.74rem;opacity:0.9;line-height:1.5;margin-bottom:14px'>Reach thousands of Lucknow customers. Free listing available!</div>
+          <button onclick='openListBiz()' style='background:#fff;color:#e85d04;border:none;padding:9px 20px;border-radius:8px;font-size:0.8rem;font-weight:700;cursor:pointer;width:100%'>Register Now &#8594;</button>
+        </div>
+      </div>
+
+      <!-- POPULAR SEARCHES -->
+      <div class='sb-card'>
+        <div class='sb-head'>🔎 Popular Searches</div>
+        <div style='padding:12px 14px;display:flex;flex-wrap:wrap;gap:7px'>
+          <span onclick='search(&apos;Biryani&apos;)' style='background:#fff5f0;color:#e85d04;border:1px solid #fddccc;padding:4px 10px;border-radius:12px;font-size:0.72rem;cursor:pointer;font-weight:500'>Biryani</span>
+          <span onclick='search(&apos;Hotels&apos;)' style='background:#f5f5f5;color:#555;border:1px solid #ebebeb;padding:4px 10px;border-radius:12px;font-size:0.72rem;cursor:pointer;font-weight:500'>Hotels</span>
+          <span onclick='search(&apos;Doctor&apos;)' style='background:#f5f5f5;color:#555;border:1px solid #ebebeb;padding:4px 10px;border-radius:12px;font-size:0.72rem;cursor:pointer;font-weight:500'>Doctor</span>
+          <span onclick='search(&apos;School&apos;)' style='background:#f5f5f5;color:#555;border:1px solid #ebebeb;padding:4px 10px;border-radius:12px;font-size:0.72rem;cursor:pointer;font-weight:500'>School</span>
+          <span onclick='search(&apos;Salon&apos;)' style='background:#f5f5f5;color:#555;border:1px solid #ebebeb;padding:4px 10px;border-radius:12px;font-size:0.72rem;cursor:pointer;font-weight:500'>Salon</span>
+          <span onclick='search(&apos;AC Repair&apos;)' style='background:#f5f5f5;color:#555;border:1px solid #ebebeb;padding:4px 10px;border-radius:12px;font-size:0.72rem;cursor:pointer;font-weight:500'>AC Repair</span>
+          <span onclick='search(&apos;Chikankari&apos;)' style='background:#f5f5f5;color:#555;border:1px solid #ebebeb;padding:4px 10px;border-radius:12px;font-size:0.72rem;cursor:pointer;font-weight:500'>Chikankari</span>
+          <span onclick='search(&apos;Cafe&apos;)' style='background:#f5f5f5;color:#555;border:1px solid #ebebeb;padding:4px 10px;border-radius:12px;font-size:0.72rem;cursor:pointer;font-weight:500'>Cafe</span>
+          <span onclick='search(&apos;Gym&apos;)' style='background:#f5f5f5;color:#555;border:1px solid #ebebeb;padding:4px 10px;border-radius:12px;font-size:0.72rem;cursor:pointer;font-weight:500'>Gym</span>
+          <span onclick='search(&apos;Coaching&apos;)' style='background:#f5f5f5;color:#555;border:1px solid #ebebeb;padding:4px 10px;border-radius:12px;font-size:0.72rem;cursor:pointer;font-weight:500'>Coaching</span>
+          <span onclick='search(&apos;Real Estate&apos;)' style='background:#f5f5f5;color:#555;border:1px solid #ebebeb;padding:4px 10px;border-radius:12px;font-size:0.72rem;cursor:pointer;font-weight:500'>Real Estate</span>
+          <span onclick='search(&apos;Car Service&apos;)' style='background:#f5f5f5;color:#555;border:1px solid #ebebeb;padding:4px 10px;border-radius:12px;font-size:0.72rem;cursor:pointer;font-weight:500'>Car Service</span>
+        </div>
+      </div>
+
+    </div>

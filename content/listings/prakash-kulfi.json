@@ -1,0 +1,19 @@
+{
+  "title": "Prakash Kulfi",
+  "cat": "Restaurants",
+  "area": "Aminabad",
+  "about": "Classic dessert stop in Aminabad, known for kulfi and falooda.",
+  "tags": [
+    "Kulfi",
+    "Falooda",
+    "Dessert"
+  ],
+  "highlights": [
+    "Famous kulfi falooda",
+    "Aminabad favourite"
+  ],
+  "address": "Aminabad, Lucknow",
+  "phone": "",
+  "open": true,
+  "created": "2026-12-11"
+}

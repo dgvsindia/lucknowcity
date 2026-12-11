@@ -1,0 +1,19 @@
+{
+  "title": "Royal Cafe",
+  "cat": "Restaurants",
+  "area": "Hazratganj",
+  "about": "Popular Hazratganj restaurant, especially known for its basket chaat.",
+  "tags": [
+    "Chaat",
+    "Family",
+    "Hazratganj"
+  ],
+  "highlights": [
+    "Basket chaat",
+    "Central Hazratganj location"
+  ],
+  "address": "Hazratganj, Lucknow",
+  "phone": "",
+  "open": true,
+  "created": "2026-12-11"
+}

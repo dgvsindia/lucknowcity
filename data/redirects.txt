@@ -1,0 +1,12 @@
+# Old Blogger links -> new links  (Cloudflare Pages / Netlify format:  /old  /new  301)
+# Example:
+# /2026/10/diljit-dosanjh-lucknow-tickets-december.html  /listing/diljit-dosanjh-lucknow/  301
+/search/label/Events  /category/events/  301
+/search/label/Hotels  /category/hotels/  301
+/search/label/Restaurants  /category/restaurants/  301
+/search/label/Doctors  /category/doctors/  301
+/search/label/Places%20to%20Visit  /category/places-to-visit/  301
+/p/about.html  /about/  301
+/p/contact.html  /contact/  301
+/p/privacy.html  /privacy/  301
+/p/terms.html  /terms/  301

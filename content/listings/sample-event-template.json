@@ -1,0 +1,21 @@
+{
+  "title": "Sample Event (hidden - copy this)",
+  "cat": "Events",
+  "area": "Gomti Nagar",
+  "about": "Use this hidden entry as a template for real events. Untick 'Hide (draft)' only for real events.",
+  "tags": [
+    "Music",
+    "Culture"
+  ],
+  "highlights": [
+    "Event highlight 1"
+  ],
+  "address": "",
+  "phone": "",
+  "open": true,
+  "created": "2026-12-11",
+  "date": "31 Dec 2026",
+  "free": false,
+  "book_url": "",
+  "draft": true
+}

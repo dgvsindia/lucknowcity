@@ -1,0 +1,30 @@
+<div class='hero'>
+  <div class='hero-inner'>
+    <div class='hero-left'>
+      <div class='hero-pill'><div class='hero-pill-dot'></div> Lucknow&#39;s Trusted Directory</div>
+      <h1>Find the Best<br/>in <em>Lucknow</em></h1>
+      <p class='hero-sub'>Events, Doctors, Hotels, Restaurants and Places to Visit &#8212; discover trusted local listings across {{AREAS}} areas of Lucknow.</p>
+      <div class='search-outer'>
+        <div class='search-wrap'>
+          <input autocomplete='off' id='searchInput' placeholder='Try &quot;Hotels Gomti Nagar&quot; or &quot;Biryani Chowk&quot;' type='text'/>
+          <button onclick='doSearch()' type='button'>Search</button>
+        </div>
+        <div class='hs-suggest' id='hsSuggest'></div>
+      </div>
+      <div class='hero-stats'>
+        <div class='hs'><span class='hs-num'>{{COUNT}}</span><span class='hs-lbl'>Listings</span></div>
+        <div class='hs-div'></div>
+        <div class='hs'><span class='hs-num'>{{AREAS}}</span><span class='hs-lbl'>Areas</span></div>
+        <div class='hs-div'></div>
+        <div class='hs'><span class='hs-num'>{{CATS}}</span><span class='hs-lbl'>Categories</span></div>
+        <div class='hs-div'></div>
+        <div class='hs'><span class='hs-num'>Free</span><span class='hs-lbl'>To List</span></div>
+      </div>
+    </div>
+    <div class='hero-right' id='heroCards'></div>
+    <div id='heroImgSrc' style='display:none'>{{HERO_IMAGES}}</div>
+  </div>
+</div>
+<div class='areas-bar'>
+  <div class='areas-inner' id='areaChips'></div>
+</div>

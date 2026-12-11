@@ -1,0 +1,21 @@
+{
+  "url": "https://lucknowcity.in",
+  "home_title": "LucknowCity.in – Lucknow's Trusted Local Business Directory",
+  "home_description": "Find the best hotels, restaurants, doctors, hospitals, schools, events and places to visit in Lucknow with ratings, reviews and phone numbers.",
+  "og_image": "",
+  "analytics_id": "",
+  "github_pages_cname": false,
+  "category_order": [
+    "Events",
+    "Places to Visit",
+    "Hotels",
+    "Restaurants",
+    "Doctors"
+  ],
+  "hero_images": [],
+  "listing_ad": {
+    "image": "",
+    "link": "",
+    "alt": "Advertisement"
+  }
+}

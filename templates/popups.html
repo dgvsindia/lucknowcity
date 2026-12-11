@@ -1,0 +1,40 @@
+<!-- DETAIL POPUP -->
+<div class='overlay' id='detOv' onclick='if(event.target===this)closeDet()'>
+  <div class='popup' style='max-width:500px'><button class='pop-x' onclick='closeDet()'>&#10005;</button><div id='detBody'></div></div>
+</div>
+
+<!-- RATING POPUP -->
+<div class='overlay' id='ratOv' onclick='if(event.target===this)closeRat()'>
+  <div class='popup'>
+    <button class='pop-x' onclick='closeRat()'>&#10005;</button>
+    <div class='ptabs'>
+      <div class='ptab on' id='ptRate' onclick='swTab(&apos;rate&apos;)'>Rate This Place</div>
+      <div class='ptab' id='ptRevs' onclick='swTab(&apos;revs&apos;)'>Reviews (<span id='revCnt'>0</span>)</div>
+    </div>
+    <div id='pRate'></div>
+    <div id='pRevs' style='display:none;max-height:380px;overflow-y:auto'></div>
+  </div>
+</div>
+
+<!-- LIST BIZ POPUP -->
+<div class='overlay' id='listOv' onclick='if(event.target===this)closeList()'>
+  <div class='popup' style='max-width:440px'>
+    <button class='pop-x' onclick='closeList()'>&#10005;</button>
+    <h2 style='font-size:1.05rem;font-weight:800;margin-bottom:4px'>List Your Business</h2>
+    <p style='font-size:.78rem;color:#aaa;margin-bottom:16px'>Free listing &#183; get discovered by thousands</p>
+    <div id='listForm'><div class='form-col'>
+      <input class='f-in' id='fi-name' placeholder='Business Name *'/>
+      <input class='f-in' id='fi-cat' placeholder='Category *'/>
+      <input class='f-in' id='fi-area' placeholder='Area in Lucknow *'/>
+      <input class='f-in' id='fi-phone' placeholder='Phone Number *'/>
+      <input class='f-in' id='fi-img' placeholder='Image URL (optional)'/>
+      <button class='sub-btn' onclick='submitBiz()'>Submit Free Listing &#8594;</button>
+    </div></div>
+    <div class='suc-wrap' id='listOk' style='display:none'>
+      <div class='suc-ico'>🎉</div><div class='suc-title'>Request Submitted!</div>
+      <div class='suc-sub'>Our team will reach out within 24 hours.</div>
+    </div>
+  </div>
+</div>
+
+<div class='toast' id='toastEl'></div>

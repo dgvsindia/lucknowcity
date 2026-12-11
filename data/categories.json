@@ -1,0 +1,24 @@
+{
+  "categories": [
+    {
+      "label": "Events",
+      "icon": "🎉"
+    },
+    {
+      "label": "Places to Visit",
+      "icon": "📍"
+    },
+    {
+      "label": "Hotels",
+      "icon": "🏨"
+    },
+    {
+      "label": "Restaurants",
+      "icon": "🍛"
+    },
+    {
+      "label": "Doctors",
+      "icon": "🩺"
+    }
+  ]
+}

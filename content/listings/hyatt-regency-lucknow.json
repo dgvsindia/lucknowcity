@@ -1,0 +1,19 @@
+{
+  "title": "Hyatt Regency Lucknow",
+  "cat": "Hotels",
+  "area": "Gomti Nagar",
+  "about": "5-star hotel in Gomti Nagar with multiple restaurants, banquet halls and a fitness centre.",
+  "tags": [
+    "5-Star",
+    "Business",
+    "Banquet"
+  ],
+  "highlights": [
+    "Multiple restaurants",
+    "Banquet halls"
+  ],
+  "address": "Gomti Nagar, Lucknow",
+  "phone": "",
+  "open": true,
+  "created": "2026-12-11"
+}

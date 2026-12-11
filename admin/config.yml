@@ -1,0 +1,163 @@
+# ---------------------------------------------------------------
+#  Admin panel settings  (open  https://lucknowcity.in/admin/ )
+#  repo line already set to: dgvsindia/lucknowcity
+# ---------------------------------------------------------------
+backend:
+  name: github
+  repo: dgvsindia/lucknowcity
+  branch: main
+
+site_url: https://lucknowcity.in
+display_url: https://lucknowcity.in
+media_folder: assets/uploads
+public_folder: /assets/uploads
+locale: en
+
+collections:
+  # ------------------------------------------------ LISTINGS
+  - name: listings
+    label: "Listings"
+    label_singular: "Listing"
+    folder: content/listings
+    create: true
+    extension: json
+    format: json
+    slug: "{{slug}}"
+    identifier_field: title
+    summary: "{{title}} — {{cat}} · {{area}}"
+    sortable_fields: ["title", "cat", "area", "created"]
+    fields:
+      - { label: "Business / Place name", name: title, widget: string }
+      - { label: "URL slug (optional, small letters-with-hyphens, e.g. sharma-chai)", name: slug, widget: string, required: false, hint: "Final link will be lucknowcity.in/listing/YOUR-SLUG/ . Leave empty to use the file name." }
+      - label: "Category"
+        name: cat
+        widget: relation
+        collection: settings
+        file: categories
+        search_fields: ["categories.*.label"]
+        value_field: "categories.*.label"
+        display_fields: ["categories.*.label"]
+      - label: "Area"
+        name: area
+        widget: relation
+        collection: settings
+        file: areas
+        search_fields: ["areas.*.name"]
+        value_field: "areas.*.name"
+        display_fields: ["areas.*.name"]
+      - { label: "Main photo (image URL)", name: image, widget: string, required: false, hint: "Direct image link, e.g. https://example.com/photo.jpg (must end in .jpg / .png / .webp)" }
+      - { label: "More photos (image URLs)", name: gallery, widget: list, required: false, hint: "Add one image URL per row", field: { label: "Image URL", name: image, widget: string } }
+      - { label: "Short description (1-2 lines)", name: about, widget: text, required: false }
+      - { label: "Full description (## Heading, - bullet, **bold**)", name: description, widget: text, required: false }
+      - { label: "Phone", name: phone, widget: string, required: false }
+      - { label: "WhatsApp number (with 91)", name: whatsapp, widget: string, required: false }
+      - { label: "Full address", name: address, widget: string, required: false }
+      - { label: "Opening hours", name: hours, widget: string, required: false }
+      - { label: "Website", name: website, widget: string, required: false }
+      - { label: "Google Maps link (optional)", name: maps_url, widget: string, required: false }
+      - { label: "Tags (e.g. Biryani, AC, Parking)", name: tags, widget: list, required: false }
+      - { label: "Highlights (short points)", name: highlights, widget: list, required: false }
+      - { label: "Open now?", name: open, widget: boolean, default: true }
+      - { label: "Featured (show first)", name: featured, widget: boolean, default: false, required: false }
+      - { label: "Show in homepage slider", name: slider, widget: boolean, default: false, required: false }
+      - { label: "Hide (draft)", name: draft, widget: boolean, default: false, required: false }
+      - { label: "Date added", name: created, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false }
+      - { label: "EVENTS ONLY: event date (e.g. 18 Dec 2026)", name: date, widget: string, required: false }
+      - { label: "EVENTS ONLY: free entry?", name: free, widget: boolean, default: false, required: false }
+      - { label: "EVENTS ONLY: ticket link", name: book_url, widget: string, required: false }
+      - { label: "AD banner image URL for this page (optional, 1200x250)", name: ad_image, widget: string, required: false, hint: "Leave empty to use the site-wide ad" }
+      - { label: "AD click link (optional)", name: ad_link, widget: string, required: false }
+      - { label: "SEO title (optional)", name: meta_title, widget: string, required: false }
+      - { label: "SEO description (optional)", name: meta_desc, widget: text, required: false }
+
+  # ------------------------------------------------ BLOG
+  - name: blog
+    label: "Blog Posts"
+    label_singular: "Blog Post"
+    folder: content/blog
+    create: true
+    extension: json
+    format: json
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    identifier_field: title
+    summary: "{{date}} — {{title}}"
+    sortable_fields: ["date", "title"]
+    fields:
+      - { label: "Post title (H1)", name: title, widget: string }
+      - { label: "URL slug (manual)", name: slug, widget: string, hint: "Small letters, numbers and hyphens only. Link will be lucknowcity.in/blog/YOUR-SLUG/  e.g. best-biryani-in-lucknow" }
+      - { label: "Meta title (60 characters ideal)", name: meta_title, widget: string, required: false, hint: "Shown in Google. Leave empty to use: Post title | LucknowCity.in Blog" }
+      - { label: "Meta description (150-160 characters)", name: meta_description, widget: text, required: false, hint: "Shown under the title in Google" }
+      - { label: "Meta keywords (comma separated)", name: meta_keywords, widget: string, required: false, hint: "e.g. lucknow food, galouti kebab, best biryani lucknow" }
+      - { label: "Publish date", name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      - { label: "Author", name: author, widget: string, default: "LucknowCity Team", required: false }
+      - { label: "Category (e.g. Food, Travel, Events)", name: category, widget: string, required: false }
+      - { label: "Cover image URL", name: cover_image, widget: string, required: false, hint: "Direct image link (https://...jpg)" }
+      - { label: "Cover image alt text", name: cover_alt, widget: string, required: false }
+      - { label: "Short excerpt (shown on blog list)", name: excerpt, widget: text, required: false }
+      - { label: "Tags", name: tags, widget: list, required: false }
+      - { label: "Post content", name: body, widget: markdown, hint: "Use headings (H2/H3), lists, links and images (image URL)." }
+      - { label: "Hide (draft)", name: draft, widget: boolean, default: false, required: false }
+
+  # ------------------------------------------------ PAGES
+  - name: pages
+    label: "Pages (About, Contact...)"
+    folder: content/pages
+    create: true
+    extension: json
+    format: json
+    slug: "{{slug}}"
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Content, name: body, widget: text }
+
+  # ------------------------------------------------ SETTINGS
+  - name: settings
+    label: "Settings"
+    files:
+      - name: categories
+        label: "Categories"
+        file: data/categories.json
+        format: json
+        fields:
+          - label: "Categories"
+            name: categories
+            widget: list
+            fields:
+              - { label: "Name", name: label, widget: string }
+              - { label: "Emoji icon", name: icon, widget: string }
+      - name: areas
+        label: "Areas"
+        file: data/areas.json
+        format: json
+        fields:
+          - label: "Areas"
+            name: areas
+            widget: list
+            fields:
+              - { label: "Area name", name: name, widget: string }
+      - name: site
+        label: "Website settings"
+        file: data/site.json
+        format: json
+        fields:
+          - { label: "Website URL", name: url, widget: string }
+          - { label: "Home page title", name: home_title, widget: string }
+          - { label: "Home page description", name: home_description, widget: text }
+          - { label: "Share image URL (og:image)", name: og_image, widget: string, required: false }
+          - { label: "Google Analytics ID (G-XXXX)", name: analytics_id, widget: string, required: false }
+          - { label: "Create CNAME file (only for GitHub Pages)", name: github_pages_cname, widget: boolean, default: false }
+          - label: "Ad banner shown on EVERY listing page (top)"
+            name: listing_ad
+            widget: object
+            fields:
+              - { label: "Banner image URL (1200x250 px)", name: image, widget: string, required: false }
+              - { label: "Click link", name: link, widget: string, required: false }
+              - { label: "Alt text", name: alt, widget: string, required: false }
+          - { label: "Category order on homepage", name: category_order, widget: list, required: false }
+          - label: "Hero slider images"
+            name: hero_images
+            widget: list
+            required: false
+            fields:
+              - { label: "Image URL", name: image, widget: string }
+              - { label: "Click link (optional)", name: link, widget: string, required: false }
