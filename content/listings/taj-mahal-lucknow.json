@@ -1,8 +1,18 @@
 {
   "title": "Taj Mahal Lucknow",
+  "slug": "",
   "cat": "Hotels",
   "area": "Gomti Nagar",
+  "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/16/2e/0d/c4/snapchat-753121482-largejpg.jpg?w=1100&h=-1&s=1",
+  "gallery": [],
   "about": "Luxury 5-star hotel in Gomti Nagar, popular for stays, weddings and business events.",
+  "description": "",
+  "phone": "",
+  "whatsapp": "",
+  "address": "Gomti Nagar, Lucknow",
+  "hours": "",
+  "website": "",
+  "maps_url": "",
   "tags": [
     "5-Star",
     "Luxury",
@@ -12,9 +22,16 @@
     "Luxury rooms",
     "Banquet and event spaces"
   ],
-  "address": "Gomti Nagar, Lucknow",
-  "phone": "",
   "open": true,
+  "featured": true,
+  "slider": false,
+  "draft": false,
   "created": "2026-12-11",
-  "featured": true
+  "date": "",
+  "free": false,
+  "book_url": "",
+  "ad_image": "",
+  "ad_link": "",
+  "meta_title": "",
+  "meta_desc": ""
 }
