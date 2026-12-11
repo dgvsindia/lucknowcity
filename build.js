@@ -212,6 +212,9 @@ const shell = (main, { home = false } = {}) => `${home ? T.hero : ''}
   <div class="main-col" id="mainCol">
 ${main}
   </div>
+  <div class="right-sidebar">
+${T.sidebar}
+  </div>
 </div>
 ${home ? T.homeextra : ''}`;
 
@@ -261,50 +264,64 @@ function adBlock(l) {
 
 function listingPage(l) {
   const url = `/listing/${l.slug}/`;
-  const full = SITE_URL + url;
   const isEvent = l.cat.toLowerCase() === 'events';
   const mapQ = l.map_query || [l.title, l.address || l.area, /lucknow/i.test(l.address || '') ? '' : 'Lucknow'].filter(Boolean).join(' ');
   const mapLink = l.maps_url || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQ)}`;
   const phone = (l.phone || '').replace(/[^\d+]/g, '');
   const wa = (l.whatsapp || '').replace(/[^\d]/g, '');
   const imgs = [l.image, ...l.gallery].filter((u) => u && safeUrl(u));
-  const hero = imgs[0];
-  const addr = l.address || `${l.area}, Lucknow`;
-  const ic = catIcon(l.cat);
+  const thumbs = imgs.slice(1, 5);
 
-  /* hero */
-  const heroMedia = hero
-    ? `<img class="ld-hero-img cp-zoom" src="${esc(hero)}" data-full="${esc(hero)}" alt="${esc(l.title)}" fetchpriority="high">`
-    : `<div class="ld-hero-emoji">${ic}</div>`;
-  const photosBtn = imgs.length > 1 ? `<button type="button" class="ld-photos-btn cp-open">📷 View all ${imgs.length} photos</button>` : '';
-  const badges = [
-    `<a class="ld-badge" href="/category/${slugify(l.cat)}/">${ic} ${esc(l.cat)}</a>`,
-    isEvent ? '' : (l.open === false ? '<span class="ld-badge closed">Closed</span>' : '<span class="ld-badge open">● Open</span>'),
-    isEvent && l.date ? `<span class="ld-badge ev">📅 ${esc(l.date)}</span>` : '',
-    isEvent ? `<span class="ld-badge">${l.free ? '🎟️ Free entry' : '🎟️ Ticketed'}</span>` : '',
-    l.featured ? '<span class="ld-badge">⭐ Featured</span>' : '',
-  ].filter(Boolean).join('');
-  const meta = [`<span>📍 ${esc(l.area)}, Lucknow</span>`, l.hours ? `<span>🕘 ${esc(l.hours)}</span>` : ''].filter(Boolean).join('');
-  const heroBtns = [
-    isEvent && l.book_url && safeUrl(l.book_url) ? `<a class="ld-btn main" href="${esc(l.book_url)}" target="_blank" rel="noopener sponsored">🎟️ Book Tickets</a>` : '',
-    phone ? `<a class="ld-btn main" href="tel:${esc(phone)}">📞 Call Now</a>` : '',
-    wa ? `<a class="ld-btn wa" href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener">💬 WhatsApp</a>` : '',
-    `<a class="ld-btn ghost" href="${esc(mapLink)}" target="_blank" rel="noopener">🧭 Directions</a>`,
-    l.website && safeUrl(l.website) ? `<a class="ld-btn ghost hide-m" href="${esc(l.website)}" target="_blank" rel="noopener nofollow">🌐 Website</a>` : '',
-    `<a class="ld-btn ghost hide-m" href="#reviews">⭐ Rate &amp; Review</a>`,
-  ].filter(Boolean).join('');
+  let hero = '';
+  if (imgs.length) {
+    hero = `<div class="cp-hero">
+  <img class="cp-hero-img cp-zoom" src="${esc(imgs[0])}" data-full="${esc(imgs[0])}" alt="${esc(l.title)}" fetchpriority="high">
+  <span class="cp-hero-badge">${ICON.star}${esc(l.cat)}</span>
+  ${imgs.length > 1 ? `<button type="button" class="cp-hero-btn cp-open">${ICON.img} View all ${imgs.length} photos</button>` : ''}
+</div>`;
+    if (thumbs.length) {
+      hero += `\n<div class="cp-thumbs">${thumbs.map((t, i) => `<div class="cp-thumb"><img class="cp-zoom" src="${esc(t)}" data-full="${esc(t)}" alt="${esc(l.title)} photo ${i + 2}" loading="lazy">${i === 3 && imgs.length > 5 ? `<div class="cp-more cp-open">+${imgs.length - 5}<span>photos</span></div>` : ''}</div>`).join('')}</div>`;
+    }
+  }
 
-  /* main column */
-  const about = (l.about || l.description)
-    ? `<div class="ld-card"><h2><i>ℹ️</i>About ${esc(l.title)}</h2>${l.about ? `<p class="ld-lead">${esc(l.about)}</p>` : ''}${l.description ? `<div class="ld-desc">${md(l.description, 3)}</div>` : ''}</div>` : '';
-  const hl = l.highlights.length
-    ? `<div class="ld-card"><h2><i>✨</i>Highlights</h2><div class="ld-hl">${l.highlights.map((h) => `<div><b>✓</b><span>${esc(h)}</span></div>`).join('')}</div></div>` : '';
-  const tags = l.tags.length
-    ? `<div class="ld-card"><h2><i>🏷️</i>Features &amp; Tags</h2><div class="ld-tags">${l.tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div></div>` : '';
-  const gal = l.gallery.filter((u) => safeUrl(u));
-  const gallery = gal.length
-    ? `<div class="ld-card"><h2><i>📷</i>Photos</h2><div class="ld-gallery">${gal.map((g, i) => `<img class="cp-zoom" src="${esc(g)}" data-full="${esc(g)}" alt="${esc(l.title)} photo ${i + 1}" loading="lazy">`).join('')}</div></div>` : '';
-  const reviews = `<div class="ld-card" id="reviews-card"><h2><i>⭐</i>Ratings &amp; Reviews</h2>
+  const actions = [];
+  if (isEvent && l.book_url && safeUrl(l.book_url)) actions.push(`<a class="cp-btn cp-btn-main" href="${esc(l.book_url)}" target="_blank" rel="noopener sponsored">Book Tickets</a>`);
+  if (phone) actions.push(`<a class="cp-btn cp-btn-main" href="tel:${esc(phone)}">${ICON.phone} Call</a>`);
+  if (wa) actions.push(`<a class="cp-btn cp-btn-line" href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener">WhatsApp</a>`);
+  actions.push(`<a class="cp-btn cp-btn-line" href="${esc(mapLink)}" target="_blank" rel="noopener">${ICON.pin} Directions</a>`);
+  if (l.website && safeUrl(l.website)) actions.push(`<a class="cp-btn cp-btn-line" href="${esc(l.website)}" target="_blank" rel="noopener nofollow">${ICON.globe} Website</a>`);
+
+  const addrBits = l.address || `${l.area}, Lucknow`;
+  const hoursLine = l.hours ? `<div class="cp-addr">${ICON.clock}<span>${esc(l.hours)}</span></div>` : '';
+  const evLine = isEvent && l.date ? `<div class="cp-addr">${ICON.clock}<span><b>${esc(l.date)}</b> · ${l.free ? 'Free entry' : 'Ticketed'}</span></div>` : '';
+
+  const infoCards = [];
+  infoCards.push(`<div class="cp-card"><h4>${ICON.star} Rating</h4><div class="cp-score"><div class="cp-score-num">★</div><div class="cp-score-txt"><b>Visitor reviews</b><span><a href="#reviews" style="color:#e85d04;font-weight:600">Rate &amp; review ↓</a></span></div></div></div>`);
+  if (l.highlights.length) infoCards.push(`<div class="cp-card"><h4>${ICON.check} Highlights</h4><ul class="cp-list">${l.highlights.map((h) => `<li>${ICON.check}<span>${esc(h)}</span></li>`).join('')}</ul></div>`);
+  infoCards.push(`<div class="cp-card cp-card-map"><h4>${ICON.pin} Location</h4><div class="cp-map"><iframe src="https://www.google.com/maps?q=${encodeURIComponent(mapQ)}&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map of ${esc(l.title)}"></iframe></div></div>`);
+
+  const chips = l.tags.length ? `<div class="cp-facilities">${l.tags.map((t) => `<span class="cp-chip">${ICON.check}${esc(t)}</span>`).join('')}</div>` : '';
+  const lead = l.about ? `<p class="cp-lead">${esc(l.about)}</p>` : '';
+  const desc = l.description ? `<div class="cp-desc">${md(l.description)}</div>` : '';
+
+  const post = `${adBlock(l)}
+<div class="single-post">
+  <span class="cat-badge"><a href="/category/${slugify(l.cat)}/" style="color:inherit">${esc(l.cat)}</a></span>
+  <h1>${esc(l.title)}</h1>
+  <div class="lc-rate-summary-bar" data-post-id="${esc(l.slug)}">
+    <span class="lc-rate-avg">&#9733; <span class="lc-avg-val">&#8211;</span></span>
+    <span class="lc-rate-count">(<span class="lc-count-val">0</span> ratings)</span>
+    <a class="lc-jump-reviews" href="#reviews">Read reviews &#8595;</a>
+  </div>
+  <div class="post-body">
+    <div class="cp-post">
+${hero}
+      <div class="cp-top"><div class="cp-addr">${ICON.pin}<span>${esc(addrBits)}</span></div><div class="cp-actions">${actions.join('')}</div></div>
+      ${hoursLine}${evLine}
+      <div class="cp-info">${infoCards.join('')}</div>
+      ${chips}${lead}${desc}
+    </div>
+  </div>
   <div class="lc-rate-widget" data-post-id="${esc(l.slug)}" id="reviews">
     <div class="lc-rate-summary"><span class="lc-rate-avg">&#9733; <span class="lc-avg-val">&#8211;</span></span><span class="lc-rate-count">(<span class="lc-count-val">0</span> ratings)</span></div>
     <div class="lc-rate-form">
@@ -317,63 +334,17 @@ function listingPage(l) {
     </div>
     <div class="lc-reviews-list"><span class="lc-reviews-loading">Loading reviews&#8230;</span></div>
     <button class="lc-reviews-more" hidden type="button">Show more reviews</button>
-  </div></div>`;
-
-  /* side column */
-  const rows = [
-    `<div class="ld-row"><span class="ic">📍</span><div><small>Address</small>${esc(addr)}</div></div>`,
-    phone ? `<div class="ld-row"><span class="ic">📞</span><div><small>Phone</small><a href="tel:${esc(phone)}">${esc(l.phone)}</a></div></div>` : '',
-    l.hours ? `<div class="ld-row"><span class="ic">🕘</span><div><small>Timings</small>${esc(l.hours)}</div></div>` : '',
-    l.website && safeUrl(l.website) ? `<div class="ld-row"><span class="ic">🌐</span><div><small>Website</small><a href="${esc(l.website)}" target="_blank" rel="noopener nofollow">${esc(l.website.replace(/^https?:\/\//, '').replace(/\/$/, ''))}</a></div></div>` : '',
-    isEvent && l.date ? `<div class="ld-row"><span class="ic">📅</span><div><small>Date</small>${esc(l.date)}</div></div>` : '',
-    `<div class="ld-row"><span class="ic">🗂️</span><div><small>Category · Area</small><a href="/category/${slugify(l.cat)}/">${esc(l.cat)}</a> · ${esc(l.area)}</div></div>`,
-  ].filter(Boolean).join('');
-  const sideBtns = [
-    phone ? `<a class="ld-btn main" href="tel:${esc(phone)}">📞 Call</a>` : '',
-    wa ? `<a class="ld-btn wa" href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener">💬 WhatsApp</a>` : '',
-    `<a class="ld-btn line" href="${esc(mapLink)}" target="_blank" rel="noopener">🧭 Get Directions</a>`,
-  ].filter(Boolean).join('');
-  const shareText = encodeURIComponent(`${l.title} – ${l.area}, Lucknow\n${full}`);
-  const side = `<div class="ld-card"><h2><i>📇</i>Contact &amp; Info</h2>${rows}<div class="ld-side-btns">${sideBtns}</div></div>
-<div class="ld-card ld-map"><h2><i>🗺️</i>Location</h2><iframe src="https://www.google.com/maps?q=${encodeURIComponent(mapQ)}&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map of ${esc(l.title)}"></iframe></div>
-<div class="ld-card"><h2><i>🔗</i>Share</h2><div class="ld-share"><a class="wa" href="https://wa.me/?text=${shareText}" target="_blank" rel="noopener">WhatsApp</a><button type="button" onclick="navigator.clipboard&amp;&amp;navigator.clipboard.writeText('${esc(full)}');this.textContent='Copied ✓'">Copy link</button></div></div>`;
-
-  /* similar listings */
-  const similar = listings.filter((x) => x.slug !== l.slug && x.cat === l.cat)
-    .sort((a, b) => (b.area === l.area) - (a.area === l.area)).slice(0, 4);
-  const sim = similar.length
-    ? `<section class="ld-similar"><h2>More ${esc(l.cat)} in Lucknow</h2><div class="bgrid">${similar.map(serverCard).join('')}</div></section>` : '';
-
-  const mbar = `<div class="ld-mbar">${phone ? `<a class="ld-btn main" href="tel:${esc(phone)}">📞 Call</a>` : ''}${wa ? `<a class="ld-btn wa" href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener">💬 Chat</a>` : ''}<a class="ld-btn main" style="background:#fff;color:#c94e00;border-color:#f2c3a5;box-shadow:none" href="${esc(mapLink)}" target="_blank" rel="noopener">🧭 Directions</a></div>`;
-
-  const post = `<div class="ld cp-post">
-${adBlock(l)}
-<nav class="ld-crumbs"><a href="/">Home</a><span>›</span><a href="/category/${slugify(l.cat)}/">${esc(l.cat)}</a><span>›</span><b style="color:#555">${esc(l.title)}</b></nav>
-<section class="ld-hero">
-  ${heroMedia}${photosBtn}
-  <div class="ld-hero-body">
-    <div class="ld-badges">${badges}</div>
-    <h1>${esc(l.title)}</h1>
-    <div class="ld-meta">${meta}</div>
-    <div class="lc-rate-summary-bar" data-post-id="${esc(l.slug)}"><span class="lc-rate-avg">&#9733; <span class="lc-avg-val">&#8211;</span></span><span class="lc-rate-count">(<span class="lc-count-val">0</span> ratings)</span><a class="lc-jump-reviews" href="#reviews">Read reviews &#8595;</a></div>
-    <div class="ld-actions">${heroBtns}</div>
   </div>
-</section>
-<div class="ld-grid">
-  <div class="ld-main">${about}${hl}${tags}${gallery}${reviews}</div>
-  <aside class="ld-side">${side}</aside>
-</div>
-${sim}
-${mbar}
 </div>`;
 
+  const hero0 = imgs[0];
   const ld = {
     '@context': 'https://schema.org',
     '@type': isEvent ? 'Event' : 'LocalBusiness',
     name: l.title,
     description: trunc(strip(l.about || l.description || ''), 300),
-    url: full,
-    ...(hero ? { image: /^https?:/.test(hero) ? hero : SITE_URL + hero } : {}),
+    url: SITE_URL + url,
+    ...(hero0 ? { image: /^https?:/.test(hero0) ? hero0 : SITE_URL + hero0 } : {}),
     ...(phone && !isEvent ? { telephone: phone } : {}),
     ...(isEvent ? { location: { '@type': 'Place', name: l.area + ', Lucknow' } } : {
       address: { '@type': 'PostalAddress', streetAddress: l.address || l.area, addressLocality: 'Lucknow', addressRegion: 'Uttar Pradesh', addressCountry: 'IN' },
@@ -382,11 +353,10 @@ ${mbar}
   const title = l.meta_title || `${l.title} – ${l.cat} in ${l.area}, Lucknow | LucknowCity.in`;
   const desc2 = l.meta_desc || trunc(strip(l.about || l.description || `${l.title} in ${l.area}, Lucknow`), 155);
   return layout({
-    title, desc: desc2, canonical: url, body: shell(post), ogImage: hero, type: 'article',
+    title, desc: desc2, canonical: url, body: shell(post), ogImage: hero0, type: 'article',
     head: `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`,
   });
 }
-
 
 function categoryPage(c, items) {
   const url = `/category/${slugify(c.label)}/`;
@@ -421,9 +391,8 @@ function staticPage(p) {
 
 function homePage() {
   const noscript = `<noscript><div class="cat-sec"><div class="cat-sec-title">Browse categories</div><ul>${cats.map((c) => `<li><a href="/category/${slugify(c.label)}/">${esc(c.label)}</a></li>`).join('')}</ul></div></noscript>`;
-  const tiles = `<div class="cat-tiles">${cats.map((c) => { const n = listings.filter((l) => l.cat.toLowerCase() === c.label.toLowerCase()).length; return `<a class="cat-tile" href="/category/${slugify(c.label)}/"><span class="ct-ic">${c.ic}</span><b>${esc(c.label)}</b><small>${n} listing${n === 1 ? '' : 's'}</small></a>`; }).join('')}</div>`;
   const latest = posts.length ? `<div class="cat-sec" style="margin-top:10px"><div class="cat-sec-head"><div class="cat-sec-title"><div class="cat-sec-icon">📰</div>Latest from the Blog</div><a class="see-all" href="/blog/">All posts &#8594;</a></div><div class="bl-grid">${posts.slice(0, 3).map(blogCard).join('')}</div></div>` : '';
-  const main = `    ${tiles}\n    <div id="catSections"><div class="lc-loading">Loading listings&#8230;</div></div>\n    ${latest}\n    ${noscript}`;
+  const main = `    <div id="catSections"><div class="lc-loading">Loading listings&#8230;</div></div>\n    ${latest}\n    ${noscript}`;
   const ld = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'LucknowCity.in', url: SITE_URL + '/', potentialAction: { '@type': 'SearchAction', target: SITE_URL + '/search/?q={q}', 'query-input': 'required name=q' } };
   return layout({
     title: site.home_title || "LucknowCity.in – Lucknow's Trusted Local Business Directory",
