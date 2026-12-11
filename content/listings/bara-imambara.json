@@ -1,8 +1,26 @@
 {
   "title": "Bara Imambara",
+  "slug": "Bara Imambara",
   "cat": "Places to Visit",
   "area": "Chowk",
+  "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/16/2e/0d/c4/snapchat-753121482-largejpg.jpg?w=1100&h=-1&s=1",
+  "gallery": [
+    "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0a/51/89/07/longest-hall-without.jpg?w=800&h=-1&s=1",
+    "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0a/31/4b/0d/photo4jpg.jpg?w=1400&h=-1&s=1",
+    "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/09/92/cc/12/bara-imambara.jpg?w=2000&h=-1&s=1",
+    "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/09/92/ca/ad/bara-imambara.jpg?w=700&h=-1&s=1",
+    "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/08/42/26/0e/bara-imambara-shot-from.jpg?w=1600&h=-1&s=1",
+    "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/08/28/be/b0/bara-imambara.jpg?w=2000&h=-1&s=1",
+    "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/05/2c/c3/38/bara-imambara.jpg?w=2000&h=-1&s=1"
+  ],
   "about": "Historic Imambara complex built in 1784 by Nawab Asaf-ud-Daula, famous for its vast central hall and the Bhool Bhulaiya labyrinth.",
+  "description": "Bara Imambara, an imambara and mosque complex in Lucknow, Uttar Pradesh, India, was built by Nawab Asaf-ud-Daula and completed in 1784. Designed by architect Kifayatullah, the complex is notable for its vast beamless vaulted main hall roughly 50 by 16 metres, the Bhulbhulaiya upper-level maze of 489 identical doorways, the Asfi mosque, and a stepwell called the Bowli. Many visitors explore the maze and the roof for a different perspective, often pairing the visit with nearby Rumi Darwaza, and the site is protected as a Monument of National Importance administered by the Archaeological Survey of India.",
+  "phone": "1234567890",
+  "whatsapp": "1234567890",
+  "address": "Hussainabad, Chowk, Lucknow",
+  "hours": "10AM - 7PM",
+  "website": "https://www.tripadvisor.in/",
+  "maps_url": "https://www.google.com/maps?gs_lcrp=EgZjaHJvbWUyBggAEEUYOdIBCDQ3NzVqMGo3qAIAsAIB&um=1&ie=UTF-8&fb=1&gl=in&sa=X&geocode=KXGLdyvu_Zs5MT8XKIoTPS41&daddr=VW86%2BMQ3,+Husainabad+Trust+Rd,+Machchhi+Bhavan,+Lucknow,+Uttar+Pradesh+226003",
   "tags": [
     "Heritage",
     "Monument",
@@ -13,9 +31,16 @@
     "Famous Bhool Bhulaiya (labyrinth)",
     "Rumi Darwaza is close by"
   ],
-  "address": "Hussainabad, Chowk, Lucknow",
-  "phone": "",
   "open": true,
+  "featured": true,
+  "slider": false,
+  "draft": false,
   "created": "2026-12-11",
-  "featured": true
+  "date": "",
+  "free": false,
+  "book_url": "",
+  "ad_image": "",
+  "ad_link": "",
+  "meta_title": "",
+  "meta_desc": ""
 }
