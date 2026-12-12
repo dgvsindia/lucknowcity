@@ -4,7 +4,7 @@
     <div class='nav-links'>
       <a href='/'>Home</a>
       {{NAV_CATS}}
-      <a href='/#areaGrid'>Areas</a>
+      <a href='/areas/'>Areas</a>
       <button class='btn-add' onclick='openListBiz()' type='button'><span class='bl-full'>+ List Business</span><span class='bl-short'>+ List</span></button>
       <button aria-controls='navMenu' aria-expanded='false' aria-label='Open menu' class='nav-burger' id='navBurger' onclick='lcToggleMenu()' type='button'><span></span><span></span><span></span></button>
     </div>
@@ -12,7 +12,7 @@
   <div class='nav-menu' id='navMenu'>
     <a href='/'>🏠 Home</a>
     {{NAV_MENU_CATS}}
-    <a href='/#areaGrid'>📌 Popular Areas</a>
+    <a href='/areas/'>📌 Popular Areas</a>
     <button class='nav-menu-cta' onclick='lcToggleMenu(false);openListBiz()' type='button'>+ List Your Business</button>
   </div>
 </nav>

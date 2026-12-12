@@ -1,124 +1,334 @@
 {
   "areas": [
     {
-      "name": "Hazratganj"
+      "name": "Hazratganj",
+      "pincode": "226001",
+      "post_offices": "Lucknow G.P.O. - 226001\nGokhley Marg - 226001\nDarul Safa - 226001",
+      "about": ""
     },
     {
-      "name": "Gomti Nagar"
+      "name": "Gomti Nagar",
+      "pincode": "226010",
+      "post_offices": "Gomtinagar - 226010\nGomtinagar Vistar - 226010\nVineet Khand - 226010\nVishwas Khand - 226010\nLaulai - 226010\nMalesemau - 226010",
+      "about": ""
     },
     {
-      "name": "Aliganj"
+      "name": "Aliganj",
+      "pincode": "226024",
+      "post_offices": "Aliganj Lucknow - 226024\nAliganj Extension - 226024",
+      "about": ""
     },
     {
-      "name": "Indira Nagar"
+      "name": "Indira Nagar",
+      "pincode": "226016",
+      "post_offices": "Indira Nagar Lucknow - 226016\nIndiranagar Sec 14 - 226016\nIndiranagar Sec 18 - 226016\nIndiranagar Sec 21 - 226016\nSec B Indira Nagar - 226016\nSec d Indiranagar - 226016\nNarain Nagar - 226016\nSarvoday Nagar - 226016",
+      "about": ""
     },
     {
-      "name": "Mahanagar"
+      "name": "Chowk",
+      "pincode": "226003",
+      "post_offices": "Lucknow Chowk - 226003\nRaja Bazar - 226003\nNadan Mahal - 226003\nHasnain Market - 226003\nMansoor Nagar - 226003\nMedical College Lucknow - 226003",
+      "about": ""
     },
     {
-      "name": "Chowk"
+      "name": "Aminabad",
+      "pincode": "226018",
+      "post_offices": "Aminabad Park - 226018\nBalrampur Hospital - 226018",
+      "about": ""
     },
     {
-      "name": "Aminabad"
+      "name": "Alambagh",
+      "pincode": "226005",
+      "post_offices": "Alambagh - 226005\nSingar Nagar - 226005",
+      "about": ""
     },
     {
-      "name": "Alambagh"
+      "name": "Mahanagar",
+      "pincode": "226006",
+      "post_offices": "Mahanagar - 226006",
+      "about": ""
     },
     {
-      "name": "Rajajipuram"
+      "name": "Charbagh",
+      "pincode": "226004",
+      "post_offices": "Charbagh - 226004\nMill Road - 226004\nBlunt Square - 226004",
+      "about": ""
     },
     {
-      "name": "Vikas Nagar"
+      "name": "Rajajipuram",
+      "pincode": "226017",
+      "post_offices": "Rajajipuram - 226017\nAvas Vikas Colony Lucknow - 226017\nAlamnagar - 226017",
+      "about": ""
     },
     {
-      "name": "Sitapur Road"
+      "name": "Jankipuram",
+      "pincode": "226021, 226031",
+      "post_offices": "Jankipuram - 226021\nJankipuram Extension - 226031",
+      "about": ""
     },
     {
-      "name": "Faizabad Road"
+      "name": "Vikas Nagar",
+      "pincode": "226022",
+      "post_offices": "Vikas Nagar - 226022",
+      "about": ""
     },
     {
-      "name": "Kanpur Road"
+      "name": "Kalyanpur",
+      "pincode": "226022",
+      "post_offices": "Kalyanpur Lucknow - 226022",
+      "about": ""
     },
     {
-      "name": "Jankipuram"
+      "name": "Nirala Nagar",
+      "pincode": "226020",
+      "post_offices": "Niralanagar - 226020",
+      "about": ""
     },
     {
-      "name": "Chinhat"
+      "name": "Daliganj",
+      "pincode": "226020",
+      "post_offices": "Daliganj - 226020\nLonikatra - 226020",
+      "about": ""
     },
     {
-      "name": "Telibagh"
+      "name": "Navin Mandi",
+      "pincode": "226020",
+      "post_offices": "Navinmandi - 226020",
+      "about": ""
     },
     {
-      "name": "Vrindavan Yojana"
+      "name": "Triveni Nagar",
+      "pincode": "226020",
+      "post_offices": "Triveni Nagar - 226020",
+      "about": ""
     },
     {
-      "name": "Sushant Golf City"
+      "name": "Sushant Golf City",
+      "pincode": "226030",
+      "post_offices": "Sushant Golf City - 226030",
+      "about": ""
     },
     {
-      "name": "Kursi Road"
+      "name": "Chinhat",
+      "pincode": "226028, 226019",
+      "post_offices": "Chinhat - 226028\nJuggaur - 226028\nMalhaur - 226028\nGoila - 226028\nIndustria Area Chinhat - 226019",
+      "about": ""
     },
     {
-      "name": "Munshi Pulia"
+      "name": "Cantt",
+      "pincode": "226002",
+      "post_offices": "Dilkusha - 226002\nTopkhana Bazar - 226002\nShia Lines - 226002\nArjunganj - 226002\nChandrawal - 226002",
+      "about": ""
     },
     {
-      "name": "Nishatganj"
+      "name": "Aashiana",
+      "pincode": "226012",
+      "post_offices": "Aashiana - 226012\nL D A Colony - 226012",
+      "about": ""
     },
     {
-      "name": "Hussainganj"
+      "name": "Kanpur Road",
+      "pincode": "226012",
+      "post_offices": "L D A Colony - 226012\nAashiana - 226012",
+      "about": ""
     },
     {
-      "name": "Lalbagh"
+      "name": "Raebareli Road",
+      "pincode": "226014",
+      "post_offices": "Sgpgi - 226014",
+      "about": ""
     },
     {
-      "name": "Narhi"
+      "name": "Hardoi Road",
+      "pincode": "226003",
+      "post_offices": "Sarfraj - 226003",
+      "about": ""
     },
     {
-      "name": "Kapoorthala"
+      "name": "Lalbagh",
+      "pincode": "226001",
+      "post_offices": "Lalbagh Lucknow - 226001\nCanal Colony - 226001",
+      "about": ""
     },
     {
-      "name": "Sector C"
+      "name": "Husainabad",
+      "pincode": "226003",
+      "post_offices": "Husainabad - 226003",
+      "about": ""
     },
     {
-      "name": "Sector D"
+      "name": "Thakurganj",
+      "pincode": "226003",
+      "post_offices": "Thakurganj - 226003",
+      "about": ""
     },
     {
-      "name": "Kalyanpur"
+      "name": "Saadatganj",
+      "pincode": "226003",
+      "post_offices": "Saadatganj Lucknow - 226003",
+      "about": ""
     },
     {
-      "name": "Bakshi Ka Talab"
+      "name": "Yahiaganj",
+      "pincode": "226003",
+      "post_offices": "Yahiaganj - 226003",
+      "about": ""
     },
     {
-      "name": "Sarojini Nagar"
+      "name": "Victoriaganj",
+      "pincode": "226003",
+      "post_offices": "Victoriaganj - 226003",
+      "about": ""
     },
     {
-      "name": "Gomti Nagar Ext."
+      "name": "Naubasta",
+      "pincode": "226003",
+      "post_offices": "Naubasta - 226003",
+      "about": ""
     },
     {
-      "name": "Sultanpur Road"
+      "name": "Ganeshganj",
+      "pincode": "226018",
+      "post_offices": "Ganesh Ganj Lucknow - 226018\nNew Ganeshganj - 226018",
+      "about": ""
     },
     {
-      "name": "Raebareli Road"
+      "name": "Golaganj",
+      "pincode": "226018",
+      "post_offices": "Golaganj - 226018",
+      "about": ""
     },
     {
-      "name": "Hardoi Road"
+      "name": "Wazirganj",
+      "pincode": "226018",
+      "post_offices": "Wazirganj Lucknow - 226018",
+      "about": ""
     },
     {
-      "name": "Cantt"
+      "name": "Sunderbagh",
+      "pincode": "226018",
+      "post_offices": "Sunderbagh - 226018",
+      "about": ""
     },
     {
-      "name": "Charbagh"
+      "name": "Aishbagh",
+      "pincode": "226004",
+      "post_offices": "Aishbagh - 226004",
+      "about": ""
     },
     {
-      "name": "Naka"
+      "name": "Pandariba",
+      "pincode": "226004",
+      "post_offices": "Pandariba - 226004",
+      "about": ""
     },
     {
-      "name": "Butler Palace"
+      "name": "Arya Nagar",
+      "pincode": "226004",
+      "post_offices": "Arya Nagar Lucknow - 226004",
+      "about": ""
     },
     {
-      "name": "Patrakarpuram"
+      "name": "Rajendra Nagar",
+      "pincode": "226004",
+      "post_offices": "Rajendranagar Lucknow - 226004",
+      "about": ""
     },
     {
-      "name": "Ashiyana"
+      "name": "Anand Nagar",
+      "pincode": "226005",
+      "post_offices": "Anandnagar Lucknow - 226005",
+      "about": ""
+    },
+    {
+      "name": "Adarsh Nagar",
+      "pincode": "226005",
+      "post_offices": "Adarsh Nagar Lucknow - 226005",
+      "about": ""
+    },
+    {
+      "name": "Pawanpuri",
+      "pincode": "226005",
+      "post_offices": "Pawanpuri Lucknow - 226005",
+      "about": ""
+    },
+    {
+      "name": "Chandganj",
+      "pincode": "226024",
+      "post_offices": "Chandganj - 226024",
+      "about": ""
+    },
+    {
+      "name": "Madiyaon",
+      "pincode": "226021",
+      "post_offices": "Madiyaon - 226021",
+      "about": ""
+    },
+    {
+      "name": "Manak Nagar",
+      "pincode": "226011",
+      "post_offices": "Manaknagar - 226011",
+      "about": ""
+    },
+    {
+      "name": "Sarojini Nagar",
+      "pincode": "226008",
+      "post_offices": "Sarojini Nagar - 226008\nInd.Area Sarojininagar - 226008",
+      "about": ""
+    },
+    {
+      "name": "Amausi",
+      "pincode": "226008, 226009",
+      "post_offices": "Amausi - 226008\nAmausi Ad - 226009",
+      "about": ""
+    },
+    {
+      "name": "Vrindavan Yojana",
+      "pincode": "226029",
+      "post_offices": "Vrinda Van Colony - 226029",
+      "about": ""
+    },
+    {
+      "name": "Banthra",
+      "pincode": "226401",
+      "post_offices": "Banthra - 226401\nAurawan - 226401\nBani - 226401\nBenti - 226401\nNeewan - 226401\nTirwa - 226401\nGarhi Chunauti - 226401",
+      "about": ""
+    },
+    {
+      "name": "Kakori",
+      "pincode": "226101",
+      "post_offices": "Kakori - 226101\nMalha - 226101\nKhushalganj - 226101",
+      "about": ""
+    },
+    {
+      "name": "Malihabad",
+      "pincode": "226102",
+      "post_offices": "Malihabad - 226102\nKasmandi Kalan - 226102\nKasmandi Khurd - 226102\nKatauli - 226102\nMahmoodnagar - 226102",
+      "about": ""
+    },
+    {
+      "name": "Mohanlalganj",
+      "pincode": "226301",
+      "post_offices": "Mohanlalganj - 226301\nPurseni - 226301\nSisendi - 226301\nKankaha - 226301",
+      "about": ""
+    },
+    {
+      "name": "Bakshi Ka Talab",
+      "pincode": "226201",
+      "post_offices": "Bakshi Ka Talab - 226201\nBhauli - 226201\nKotwa - 226201\nSaraura - 226201",
+      "about": ""
+    },
+    {
+      "name": "Itaunja",
+      "pincode": "226203",
+      "post_offices": "Itaunja - 226203\nIndara - 226203\nMahigawan - 226203",
+      "about": ""
+    },
+    {
+      "name": "Gosainganj",
+      "pincode": "226501",
+      "post_offices": "Gosainganj Lucknow - 226501\nSalempur - 226501",
+      "about": ""
     }
   ]
 }

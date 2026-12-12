@@ -67,6 +67,8 @@ collections:
       - { label: "EVENTS ONLY: ticket link", name: book_url, widget: string, required: false }
       - { label: "AD banner image URL for this page (optional, 1200x250)", name: ad_image, widget: string, required: false, hint: "Leave empty to use the site-wide ad" }
       - { label: "AD click link (optional)", name: ad_link, widget: string, required: false }
+      - { label: "SIDEBAR AD image URL for this listing (optional, 300x250)", name: side_ad_image, widget: string, required: false, hint: "Leave empty to use the site-wide sidebar ads" }
+      - { label: "SIDEBAR AD click link (optional)", name: side_ad_link, widget: string, required: false }
       - { label: "SEO title (optional)", name: meta_title, widget: string, required: false }
       - { label: "SEO description (optional)", name: meta_desc, widget: text, required: false }
 
@@ -126,15 +128,21 @@ collections:
               - { label: "Name", name: label, widget: string }
               - { label: "Emoji icon", name: icon, widget: string }
       - name: areas
-        label: "Areas"
+        label: "Areas (map page + PIN code)"
         file: data/areas.json
         format: json
         fields:
           - label: "Areas"
             name: areas
             widget: list
+            summary: "{{fields.name}} — {{fields.pincode}}"
             fields:
               - { label: "Area name", name: name, widget: string }
+              - { label: "URL slug (optional)", name: slug, widget: string, required: false, hint: "Link will be /area/YOUR-SLUG/ . Leave empty to use the name." }
+              - { label: "PIN code (comma separated if more than one)", name: pincode, widget: string, required: false, hint: "e.g. 226010 or 226010, 226031" }
+              - { label: "Post offices (one per line)", name: post_offices, widget: text, required: false, hint: "e.g. Gomtinagar - 226010" }
+              - { label: "About this area (optional)", name: about, widget: text, required: false }
+              - { label: "Map search text (optional)", name: map_query, widget: string, required: false, hint: "Only if the map is not showing the right place" }
       - name: site
         label: "Website settings"
         file: data/site.json
@@ -151,6 +159,15 @@ collections:
             widget: object
             fields:
               - { label: "Banner image URL (1200x250 px)", name: image, widget: string, required: false }
+              - { label: "Click link", name: link, widget: string, required: false }
+              - { label: "Alt text", name: alt, widget: string, required: false }
+          - label: "Sidebar ads on listing pages and blog (300x250 px)"
+            name: sidebar_ads
+            widget: list
+            required: false
+            summary: "{{fields.alt}}"
+            fields:
+              - { label: "Banner image URL", name: image, widget: string }
               - { label: "Click link", name: link, widget: string, required: false }
               - { label: "Alt text", name: alt, widget: string, required: false }
           - { label: "Category order on homepage", name: category_order, widget: list, required: false }

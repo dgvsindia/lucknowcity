@@ -88,6 +88,14 @@ const site = readJSON('data/site.json');
 const SITE_URL = String(site.url || 'https://lucknowcity.in').replace(/\/$/, '');
 const categoriesData = (readJSON('data/categories.json').categories || []);
 const areasData = (readJSON('data/areas.json').areas || []).map((a) => (typeof a === 'string' ? a : a.name));
+const areas = (readJSON('data/areas.json').areas || []).map((a) => (typeof a === 'string' ? { name: a } : a)).map((a) => ({
+  name: a.name, slug: slugify(a.slug || a.name),
+  pins: String(a.pincode || '').match(/\d{6}/g) || [],
+  offices: String(a.post_offices || '').split('\n').map((x) => x.trim()).filter(Boolean),
+  about: a.about || '', map_query: a.map_query || '',
+}));
+const areaByName = new Map(areas.map((a) => [a.name.toLowerCase(), a]));
+const areaFor = (name) => areaByName.get(String(name || '').toLowerCase()) || null;
 
 const listings = [];
 if (exists('content/listings')) {
@@ -210,16 +218,17 @@ ${T.popups}
 `;
 }
 
-const shell = (main, { home = false } = {}) => `${home ? T.hero : ''}
-<div class="layout">
+/* home -> home sidebar (weather, trending ...); other pages -> their own `side` html, or no sidebar */
+const shell = (main, { home = false, side = '' } = {}) => {
+  const sidebar = home ? T.sidebar : side;
+  return `${home ? T.hero : ''}
+<div class="layout${sidebar ? '' : ' no-side'}">
   <div class="main-col" id="mainCol">
 ${main}
   </div>
-  <div class="right-sidebar">
-${T.sidebar}
-  </div>
-</div>
+${sidebar ? `  <div class="right-sidebar">\n${sidebar}\n  </div>\n` : ''}</div>
 ${home ? T.homeextra : ''}`;
+};
 
 /* ------------------------------------------------------------------ pieces */
 const ICON = {
@@ -316,7 +325,7 @@ function listingPage(l) {
 
   const post = `${adBlock(l)}
 <div class="single-post">
-  <span class="cat-badge"><a href="/category/${slugify(l.cat)}/" style="color:inherit">${esc(l.cat)}</a></span>
+  <span class="cat-badge"><a href="/category/${slugify(l.cat)}/" style="color:inherit">${esc(l.cat)}</a></span>${areaFor(l.area) ? ` <span class="cat-badge"><a href="/area/${areaFor(l.area).slug}/" style="color:inherit">${PIN_SM} ${esc(l.area)}</a></span>` : ''}
   <h1>${esc(l.title)}</h1>
   <div class="lc-rate-summary-bar" data-post-id="${esc(l.slug)}">
     <span class="lc-rate-avg">&#9733; <span class="lc-avg-val">&#8211;</span></span>
@@ -361,7 +370,7 @@ ${hero}
   const title = l.meta_title || `${l.title} – ${l.cat} in ${l.area}, Lucknow | LucknowCity.in`;
   const desc2 = l.meta_desc || trunc(strip(l.about || l.description || `${l.title} in ${l.area}, Lucknow`), 155);
   return layout({
-    title, desc: desc2, canonical: url, body: shell(post), ogImage: hero0, type: 'article',
+    title, desc: desc2, canonical: url, body: shell(post, { side: listingSidebar(l) }), ogImage: hero0, type: 'article',
     head: `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`,
   });
 }
@@ -462,7 +471,7 @@ ${pager}`;
   return layout({
     title: page === 1 ? 'Lucknow Blog – Food, Places, Events & Guides | LucknowCity.in' : `Lucknow Blog – Page ${page} | LucknowCity.in`,
     desc: 'Read the LucknowCity.in blog: Lucknow food guides, places to visit, hotels, events and local tips.',
-    canonical: url, body: shell(main),
+    canonical: url, body: shell(main, { side: blogSidebar() }),
   });
 }
 
@@ -502,7 +511,7 @@ ${related.length ? `<section class="ld-similar"><h2>More from the blog</h2><div 
       { '@type': 'ListItem', position: 3, name: p.title, item: full }],
   }];
   return layout({
-    title, desc, keywords, canonical: url, body: shell(main), ogImage: hasCover ? p.cover_image : '', type: 'article', published: p.date,
+    title, desc, keywords, canonical: url, body: shell(main, { side: blogSidebar() }), ogImage: hasCover ? p.cover_image : '', type: 'article', published: p.date,
     head: ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('\n'),
   });
 }
@@ -511,6 +520,98 @@ function rssFeed() {
   const x = (v) => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>LucknowCity.in Blog</title><link>${SITE_URL}/blog/</link><description>Lucknow food, places, events and guides</description>\n` +
     posts.slice(0, 30).map((p) => `<item><title>${x(p.title)}</title><link>${SITE_URL}/blog/${p.slug}/</link><guid>${SITE_URL}/blog/${p.slug}/</guid><pubDate>${new Date(p.date + 'T00:00:00Z').toUTCString()}</pubDate><description>${x(trunc(strip(p.excerpt || mdBlog(p.body)), 300))}</description></item>`).join('\n') + '\n</channel></rss>\n';
+}
+
+
+/* ------------------------------------------------------------------ sidebars (listing + blog) */
+function sbAd(ad) {
+  if (!ad || !ad.image || !safeUrl(ad.image)) return '';
+  const im = `<img src="${esc(ad.image)}" alt="${esc(ad.alt || 'Advertisement')}" loading="lazy">`;
+  return `<div class="sb-ad">${ad.link && safeUrl(ad.link) ? `<a href="${esc(ad.link)}" target="_blank" rel="sponsored nofollow noopener">${im}</a>` : im}<span class="ld-ad-tag">Ad</span></div>`;
+}
+function sidebarAds(l) {
+  const own = l && l.side_ad_image ? [{ image: l.side_ad_image, link: l.side_ad_link, alt: l.side_ad_alt }] : null;
+  const list = own || (site.sidebar_ads || []).filter((a) => a && a.image);
+  if (!list.length) return { top: '<a class="sb-ad-empty" href="/contact/"><span>📢 Advertise here</span><small>Sidebar banner · 300 × 250 px</small></a>', rest: '' };
+  return { top: sbAd(list[0]), rest: list.slice(1).map(sbAd).join('') };
+}
+const lsbRow = (x) => `<a class="lsb-item" href="/listing/${x.slug}/"><span class="lsb-th">${x.image && safeUrl(x.image) ? `<img src="${esc(x.image)}" alt="${esc(x.title)}" loading="lazy">` : catIcon(x.cat)}</span><span class="lsb-tx"><b>${esc(x.title)}</b><small>${PIN_SM} ${esc(x.area)}</small></span></a>`;
+
+function listingSidebar(l) {
+  const ads = sidebarAds(l);
+  const same = listings.filter((x) => x.slug !== l.slug && x.cat === l.cat)
+    .sort((a, b) => (b.area === l.area) - (a.area === l.area)).slice(0, 8);
+  const area = areaFor(l.area);
+  return `<div class="lsb">
+${ads.top}
+<div class="sb-card lsb-card"><div class="sb-head">${catIcon(l.cat)} More ${esc(l.cat)}</div>
+${same.length ? `<div class="lsb-list">${same.map(lsbRow).join('')}</div>` : '<p class="lsb-empty">No other listings in this category yet.</p>'}
+<a class="lsb-all" href="/category/${slugify(l.cat)}/">View all ${esc(l.cat)} &rarr;</a></div>
+${area ? `<div class="sb-card lsb-card"><div class="sb-head">${PIN_SM} ${esc(area.name)}</div><div class="lsb-area">${area.pins.length ? `<p>PIN code <b>${esc(area.pins.join(', '))}</b></p>` : ''}<a class="lsb-all" href="/area/${area.slug}/">Map &amp; all listings in ${esc(area.name)} &rarr;</a></div></div>` : ''}
+${ads.rest}
+</div>`;
+}
+
+function blogSidebar() {
+  const ads = sidebarAds(null);
+  const latest = posts.slice(0, 5);
+  return `<div class="lsb">
+${ads.top}
+${latest.length ? `<div class="sb-card lsb-card"><div class="sb-head">📰 Latest posts</div><div class="lsb-list">${latest.map((p) => `<a class="lsb-item" href="/blog/${p.slug}/"><span class="lsb-th">${p.cover_image && safeUrl(p.cover_image) ? `<img src="${esc(p.cover_image)}" alt="${esc(p.title)}" loading="lazy">` : '📰'}</span><span class="lsb-tx"><b>${esc(p.title)}</b><small>${fmtDate(p.date)}</small></span></a>`).join('')}</div></div>` : ''}
+<div class="sb-card lsb-card"><div class="sb-head">🗂️ Browse categories</div><div class="lsb-cats">${cats.map((c) => `<a href="/category/${slugify(c.label)}/">${c.ic} ${esc(c.label)}</a>`).join('')}</div></div>
+${ads.rest}
+</div>`;
+}
+
+/* ------------------------------------------------------------------ areas */
+const areaListings = (a) => listings.filter((l) => areaFor(l.area) === a);
+
+function areaPage(a) {
+  const url = `/area/${a.slug}/`;
+  const items = areaListings(a);
+  const pin0 = a.pins[0] || '';
+  const mapQ = a.map_query || `${a.name}, Lucknow, Uttar Pradesh ${pin0}`.trim();
+  const byCat = cats.map((c) => ({ c, list: items.filter((l) => l.cat.toLowerCase() === c.label.toLowerCase()) })).filter((x) => x.list.length);
+  const others = areas.filter((x) => x !== a)
+    .sort((x, y) => (y.pins.some((p) => a.pins.includes(p)) ? 1 : 0) - (x.pins.some((p) => a.pins.includes(p)) ? 1 : 0)).slice(0, 14);
+  const main = `<nav class="ld-crumbs"><a href="/">Home</a><span>›</span><a href="/areas/">Areas</a><span>›</span><b style="color:#555">${esc(a.name)}</b></nav>
+<section class="ar-hero">
+  <iframe src="https://www.google.com/maps?q=${encodeURIComponent(mapQ)}&amp;output=embed" loading="eager" referrerpolicy="no-referrer-when-downgrade" title="Map of ${esc(a.name)}, Lucknow"></iframe>
+  <div class="ar-hero-tag"><span class="ar-hero-ic">${PIN_SM.replace('width="13" height="13"', 'width="22" height="22"')}</span><div><small>Area guide</small><h1>${esc(a.name)}, Lucknow</h1></div></div>
+</section>
+<section class="ar-pin">
+  <div class="ar-pin-main"><small>PIN code${a.pins.length > 1 ? 's' : ''}</small><div class="ar-pins">${a.pins.length ? a.pins.map((p) => `<b>${esc(p)}</b>`).join('') : '<b>—</b>'}</div></div>
+  <div class="ar-stat"><b>${items.length}</b><small>Listing${items.length === 1 ? '' : 's'}</small></div>
+  <div class="ar-stat"><b>${a.offices.length}</b><small>Post office${a.offices.length === 1 ? '' : 's'}</small></div>
+  <div class="ar-stat"><b>UP</b><small>Lucknow, Uttar Pradesh</small></div>
+</section>
+${a.about ? `<div class="ld-card ar-about"><h2>About ${esc(a.name)}</h2><div class="ld-desc">${mdBlog(a.about, 3)}</div></div>` : ''}
+<section class="ar-list">
+  <h2>Listings in ${esc(a.name)}</h2>
+  ${byCat.length ? byCat.map(({ c, list }) => `<h3 class="ar-cat">${c.ic} ${esc(c.label)} <small>(${list.length})</small></h3><div class="bgrid">${list.map(serverCard).join('')}</div>`).join('') : `<div class="ar-empty"><b>No listings in ${esc(a.name)} yet.</b><p>Own a business here? List it free and reach local customers.</p><a class="btn-orange" style="display:inline-block;text-decoration:none" href="#" onclick="openListBiz();return false">+ List Your Business</a></div>`}
+</section>
+${a.offices.length ? `<section class="ld-card ar-offices"><h2>Post offices &amp; PIN codes in ${esc(a.name)}</h2><div class="ar-off-grid">${a.offices.map((o) => `<span>${esc(o)}</span>`).join('')}</div></section>` : ''}
+<section class="ar-others"><h2>Other areas in Lucknow</h2><div class="ar-chips">${others.map((x) => `<a href="/area/${x.slug}/">${esc(x.name)}${x.pins[0] ? ` <small>${esc(x.pins[0])}</small>` : ''}</a>`).join('')}<a class="all" href="/areas/">All areas &rarr;</a></div></section>`;
+  const ld = { '@context': 'https://schema.org', '@type': 'Place', name: `${a.name}, Lucknow`, url: SITE_URL + url,
+    address: { '@type': 'PostalAddress', addressLocality: a.name, addressRegion: 'Uttar Pradesh', addressCountry: 'IN', ...(pin0 ? { postalCode: pin0 } : {}) } };
+  return layout({
+    title: `${a.name}, Lucknow${pin0 ? ' – PIN Code ' + a.pins.join(', ') : ''}, Map & Local Listings | LucknowCity.in`,
+    desc: `${a.name}, Lucknow${pin0 ? ` (PIN ${a.pins.join(', ')})` : ''}: map, post offices and ${items.length ? items.length + ' local listings' : 'local listings'} on LucknowCity.in.`,
+    canonical: url, body: shell(main),
+    head: `<script type="application/ld+json">${JSON.stringify(ld)}</script>`,
+  });
+}
+
+function areasIndexPage() {
+  const sorted = [...areas].sort((x, y) => x.name.localeCompare(y.name));
+  const card = (a) => `<a class="ar-card" href="/area/${a.slug}/" data-n="${esc(a.name.toLowerCase())} ${esc(a.pins.join(' '))}"><span class="ar-card-ic">${PIN_SM}</span><span class="ar-card-tx"><b>${esc(a.name)}</b><small>${a.pins.length ? 'PIN ' + esc(a.pins.join(', ')) : 'Lucknow'} · ${areaListings(a).length} listing${areaListings(a).length === 1 ? '' : 's'}</small></span></a>`;
+  const main = `<nav class="ld-crumbs"><a href="/">Home</a><span>›</span><b style="color:#555">Areas</b></nav>
+<div class="bl-head"><h1>Areas in Lucknow</h1><p>Pick your area to see its map, PIN code and local listings.</p></div>
+<input id="arFilter" class="ar-filter" type="search" placeholder="Search area or PIN code, e.g. Gomti Nagar or 226010" autocomplete="off">
+<div class="ar-grid" id="arGrid">${sorted.map(card).join('')}</div>
+<p id="arNone" class="lsb-empty" style="display:none">No area found.</p>
+<script>(function(){var f=document.getElementById('arFilter'),c=document.querySelectorAll('#arGrid .ar-card'),n=document.getElementById('arNone');f.addEventListener('input',function(){var q=f.value.toLowerCase().trim(),v=0;c.forEach(function(x){var s=x.getAttribute('data-n').indexOf(q)>-1;x.style.display=s?'':'none';if(s)v++;});n.style.display=v?'none':'';});})();</script>`;
+  return layout({ title: 'Areas in Lucknow – Map & PIN Codes | LucknowCity.in', desc: 'Browse all areas of Lucknow with map, PIN code and local listings.', canonical: '/areas/', body: shell(main) });
 }
 
 /* ------------------------------------------------------------------ run */
@@ -526,6 +627,7 @@ let app = fs.readFileSync(path.join(DIST, 'assets/app.js'), 'utf8');
 app = app.replace(/^var CATS=\[.*\];\s*$/m, 'var CATS=' + JSON.stringify(cats.map((c) => ({ ic: c.ic, label: c.label }))) + ';');
 app = app.replace(/^var AREAS=\[.*\];\s*$/m, 'var AREAS=' + JSON.stringify(areasData) + ';');
 if (site.category_order && site.category_order.length) app = app.replace(/^var LC_ORDER=\[.*\];\s*$/m, 'var LC_ORDER=' + JSON.stringify(site.category_order) + ';');
+app = app.replace(/var POP_AREAS=\[[\s\S]*?\];/, 'var POP_AREAS=' + JSON.stringify(areas.slice(0, 8).map((a, i) => ({ ic: ['🏛️', '🏙️', '🌆', '🏘️', '🕌', '🛍️', '🚉', '🏡'][i], n: a.name, c: [a.pins[0] ? 'PIN ' + a.pins[0] : '', areaListings(a).length ? areaListings(a).length + ' listing' + (areaListings(a).length === 1 ? '' : 's') : ''].filter(Boolean).join(' · ') || 'Lucknow', href: '/area/' + a.slug + '/' }))) + ';');
 fs.writeFileSync(path.join(DIST, 'assets/app.js'), app);
 
 write('index.html', homePage());
@@ -535,6 +637,8 @@ for (const c of cats) {
   write(`category/${slugify(c.label)}/index.html`, categoryPage(c, items));
 }
 write('search/index.html', searchPage());
+for (const a of areas) write(`area/${a.slug}/index.html`, areaPage(a));
+write('areas/index.html', areasIndexPage());
 const blogPages = Math.max(1, Math.ceil(posts.length / BLOG_PER_PAGE));
 for (let n = 1; n <= blogPages; n++) write(n === 1 ? 'blog/index.html' : `blog/page/${n}/index.html`, blogIndexPage(n, blogPages));
 for (const p of posts) write(`blog/${p.slug}/index.html`, blogPostPage(p));
@@ -553,7 +657,7 @@ write('404.html', layout({ title: 'Page not found | LucknowCity.in', desc: 'Page
   body: shell('<div class="single-page" style="text-align:center"><h1>Page not found</h1><p style="margin:12px 0 20px">The page you are looking for does not exist.</p><a class="btn-orange" style="display:inline-block;text-decoration:none" href="/">Go to Home</a></div>') }));
 
 /* sitemap + robots */
-const urls = ['/', '/blog/', ...posts.map((p) => `/blog/${p.slug}/`), ...cats.map((c) => `/category/${slugify(c.label)}/`), ...listings.map((l) => `/listing/${l.slug}/`), ...pages.map((p) => `/${p.slug}/`)];
+const urls = ['/', '/areas/', ...areas.map((a) => `/area/${a.slug}/`), '/blog/', ...posts.map((p) => `/blog/${p.slug}/`), ...cats.map((c) => `/category/${slugify(c.label)}/`), ...listings.map((l) => `/listing/${l.slug}/`), ...pages.map((p) => `/${p.slug}/`)];
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE_URL}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /search/\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 
@@ -562,4 +666,5 @@ if (exists('data/redirects.txt')) write('_redirects', read('data/redirects.txt')
 if (site.github_pages_cname) write('CNAME', SITE_URL.replace(/^https?:\/\//, '') + '\n');
 write('.nojekyll', '');
 
-console.log(`✓ Built ${posts.length} blog posts, ${listings.length} listings, ${cats.length} categories, ${pages.length} pages → dist/`);
+for (const l of listings) if (!areaFor(l.area)) console.warn(`! listing "${l.title}": area "${l.area}" has no area page (add it in Settings > Areas)`);
+console.log(`✓ Built ${areas.length} areas, ${posts.length} blog posts, ${listings.length} listings, ${cats.length} categories, ${pages.length} pages → dist/`);
