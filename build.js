@@ -167,6 +167,8 @@ const FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com"><link 
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">`;
 
+const TOPBAR = `<div class="topbar"><div class="tb-in"><span class="tb-l"><i>●</i> Lucknow&#39;s trusted local directory &nbsp;·&nbsp; Free listing for every business</span><span class="tb-r"><a href="/blog/">Blog</a><a href="/contact/">Advertise</a><a href="#" onclick="openListBiz();return false">+ List your business</a></span></div></div>`;
+
 function layout({ title, desc, canonical, body, head = '', ogImage = '', noindex = false, type = 'website', keywords = '', published = '' }) {
   const url = SITE_URL + canonical;
   const img = ogImage || site.og_image || '';
@@ -196,6 +198,7 @@ ${head}
 ${site.analytics_id ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${esc(site.analytics_id)}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${esc(site.analytics_id)}');</script>` : ''}
 </head>
 <body>
+${TOPBAR}
 ${T.nav}
 ${body}
 ${T.footer}
@@ -225,6 +228,7 @@ const ICON = {
   check: '<svg class="cpi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>',
   star: '<svg class="cpi" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21.1 7 14.2 2 9.3l6.9-1z"/></svg>',
   img: '<svg class="cpi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>',
+  chat: '<svg class="cpi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20l1.2-5A8.4 8.4 0 1 1 21 11.5z"/></svg>',
   globe: '<svg class="cpi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>',
   clock: '<svg class="cpi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
 };
@@ -286,25 +290,25 @@ function listingPage(l) {
     }
   }
 
-  const actions = [];
-  if (isEvent && l.book_url && safeUrl(l.book_url)) actions.push(`<a class="cp-btn cp-btn-main" href="${esc(l.book_url)}" target="_blank" rel="noopener sponsored">Book Tickets</a>`);
-  if (phone) actions.push(`<a class="cp-btn cp-btn-main" href="tel:${esc(phone)}">${ICON.phone} Call</a>`);
-  if (wa) actions.push(`<a class="cp-btn cp-btn-line" href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener">WhatsApp</a>`);
-  actions.push(`<a class="cp-btn cp-btn-line" href="${esc(mapLink)}" target="_blank" rel="noopener">${ICON.pin} Directions</a>`);
-  if (l.website && safeUrl(l.website)) actions.push(`<a class="cp-btn cp-btn-line" href="${esc(l.website)}" target="_blank" rel="noopener nofollow">${ICON.globe} Website</a>`);
-
   const addrBits = l.address || `${l.area}, Lucknow`;
-  const metaItems = [];
-  metaItems.push(`<div class="cp-meta-item"><span class="cp-meta-ic">${ICON.pin}</span><div class="cp-meta-tx"><small>Address</small><b>${esc(addrBits)}</b></div></div>`);
-  if (l.hours) metaItems.push(`<div class="cp-meta-item"><span class="cp-meta-ic">${ICON.clock}</span><div class="cp-meta-tx"><small>Timings</small><b>${esc(l.hours)}</b></div>${isEvent ? '' : (l.open === false ? '<span class="cp-state closed">Closed</span>' : '<span class="cp-state open">Open</span>')}</div>`);
-  if (isEvent && l.date) metaItems.push(`<div class="cp-meta-item"><span class="cp-meta-ic">${ICON.clock}</span><div class="cp-meta-tx"><small>Event date</small><b>${esc(l.date)}</b></div><span class="cp-state ${l.free ? 'open' : 'paid'}">${l.free ? 'Free entry' : 'Ticketed'}</span></div>`);
-  if (phone) metaItems.push(`<div class="cp-meta-item"><span class="cp-meta-ic">${ICON.phone}</span><div class="cp-meta-tx"><small>Phone</small><b><a href="tel:${esc(phone)}">${esc(l.phone)}</a></b></div></div>`);
-  const hoursLine = '', evLine = '';
+  const acts = [];
+  if (isEvent && l.book_url && safeUrl(l.book_url)) acts.push(`<a class="qi-btn primary" href="${esc(l.book_url)}" target="_blank" rel="noopener sponsored">${ICON.star} Book Tickets</a>`);
+  if (phone) acts.push(`<a class="qi-btn primary" href="tel:${esc(phone)}">${ICON.phone} Call Now</a>`);
+  if (wa) acts.push(`<a class="qi-btn wa" href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener">${ICON.chat} WhatsApp</a>`);
+  acts.push(`<a class="qi-btn" href="${esc(mapLink)}" target="_blank" rel="noopener">${ICON.pin} Directions</a>`);
+  if (l.website && safeUrl(l.website)) acts.push(`<a class="qi-btn" href="${esc(l.website)}" target="_blank" rel="noopener nofollow">${ICON.globe} Website</a>`);
 
-  const infoCards = [];
-  infoCards.push(`<div class="cp-card"><h4>${ICON.star} Rating</h4><div class="cp-score"><div class="cp-score-num">★</div><div class="cp-score-txt"><b>Visitor reviews</b><span><a href="#reviews" style="color:#e85d04;font-weight:600">Rate &amp; review ↓</a></span></div></div></div>`);
-  if (l.highlights.length) infoCards.push(`<div class="cp-card"><h4>${ICON.check} Highlights</h4><ul class="cp-list">${l.highlights.map((h) => `<li>${ICON.check}<span>${esc(h)}</span></li>`).join('')}</ul></div>`);
-  infoCards.push(`<div class="cp-card cp-card-map"><h4>${ICON.pin} Location</h4><div class="cp-map"><iframe src="https://www.google.com/maps?q=${encodeURIComponent(mapQ)}&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map of ${esc(l.title)}"></iframe></div></div>`);
+  const facts = [];
+  facts.push(`<div class="qi-fact"><span class="qi-ic">${ICON.pin}</span><div><small>Address</small><b>${esc(addrBits)}</b></div></div>`);
+  if (l.hours) facts.push(`<div class="qi-fact"><span class="qi-ic">${ICON.clock}</span><div><small>Timings</small><b>${esc(l.hours)}</b></div>${isEvent ? '' : (l.open === false ? '<span class="qi-tag closed">Closed</span>' : '<span class="qi-tag open">Open</span>')}</div>`);
+  if (isEvent && l.date) facts.push(`<div class="qi-fact"><span class="qi-ic">${ICON.clock}</span><div><small>Event date</small><b>${esc(l.date)}</b></div><span class="qi-tag ${l.free ? 'open' : 'paid'}">${l.free ? 'Free entry' : 'Ticketed'}</span></div>`);
+  if (phone) facts.push(`<div class="qi-fact"><span class="qi-ic">${ICON.phone}</span><div><small>Phone</small><b><a href="tel:${esc(phone)}">${esc(l.phone)}</a></b></div></div>`);
+
+  const cards = [];
+  if (l.highlights.length) cards.push(`<div class="qi-card"><h4>${ICON.check} Highlights</h4><ul class="qi-list">${l.highlights.map((h) => `<li>${ICON.check}<span>${esc(h)}</span></li>`).join('')}</ul></div>`);
+  cards.push(`<div class="qi-card"><h4>${ICON.star} Reviews</h4><div class="qi-rate"><div class="qi-stars" aria-hidden="true">★★★★★</div><p>Been here? Share your experience and help others.</p><a class="qi-btn" href="#reviews">Rate &amp; Review</a></div></div>`);
+  cards.push(`<div class="qi-card qi-map"><h4>${ICON.pin} Location</h4><iframe src="https://www.google.com/maps?q=${encodeURIComponent(mapQ)}&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map of ${esc(l.title)}"></iframe><a class="qi-link" href="${esc(mapLink)}" target="_blank" rel="noopener">Open in Google Maps &rarr;</a></div>`);
+  const quick = `<section class="qi"><div class="qi-actions">${acts.join('')}</div><div class="qi-facts">${facts.join('')}</div><div class="qi-grid">${cards.join('')}</div></section>`;
 
   const chips = l.tags.length ? `<div class="cp-facilities">${l.tags.map((t) => `<span class="cp-chip">${ICON.check}${esc(t)}</span>`).join('')}</div>` : '';
   const lead = l.about ? `<p class="cp-lead">${esc(l.about)}</p>` : '';
@@ -322,9 +326,7 @@ function listingPage(l) {
   <div class="post-body">
     <div class="cp-post">
 ${hero}
-      <div class="cp-top"><div class="cp-meta">${metaItems.join('')}</div><div class="cp-actions">${actions.join('')}</div></div>
-      ${hoursLine}${evLine}
-      <div class="cp-info">${infoCards.join('')}</div>
+      ${quick}
       ${chips}${lead}${desc}
     </div>
   </div>
