@@ -147,8 +147,10 @@ if (exists('content/pages')) {
 }
 
 /* categories: the ones from data/categories.json + any new one used by a listing */
-const cats = categoriesData.map((c) => ({ label: c.label, ic: c.icon || '⭐' }));
+const cats = categoriesData.map((c) => ({ label: c.label, ic: c.icon || '⭐', type: c.type || '' }));
 for (const l of listings) if (!cats.some((c) => c.label.toLowerCase() === l.cat.toLowerCase())) cats.push({ label: l.cat, ic: '⭐' });
+const TYPE_BY_LABEL = { events: 'events', hotels: 'hotel', 'places to visit': 'place', restaurants: 'restaurant', doctors: 'doctor', ngo: 'ngo' };
+const typeOf = (label) => { const c = cats.find((x) => x.label.toLowerCase() === String(label).toLowerCase()); return (c && c.type) || TYPE_BY_LABEL[String(label).toLowerCase()] || 'generic'; };
 const catIcon = (label) => (cats.find((c) => c.label.toLowerCase() === String(label).toLowerCase()) || { ic: '⭐' }).ic;
 
 /* ------------------------------------------------------------------ templates */
@@ -206,7 +208,6 @@ ${head}
 ${site.analytics_id ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${esc(site.analytics_id)}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${esc(site.analytics_id)}');</script>` : ''}
 </head>
 <body>
-${TOPBAR}
 ${T.nav}
 ${body}
 ${T.footer}
@@ -279,7 +280,8 @@ function adBlock(l) {
 
 function listingPage(l) {
   const url = `/listing/${l.slug}/`;
-  const isEvent = l.cat.toLowerCase() === 'events';
+  const type = typeOf(l.cat);
+  const isEvent = type === 'events';
   const mapQ = l.map_query || [l.title, l.address || l.area, /lucknow/i.test(l.address || '') ? '' : 'Lucknow'].filter(Boolean).join(' ');
   const mapLink = l.maps_url || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQ)}`;
   const phone = (l.phone || '').replace(/[^\d+]/g, '');
@@ -299,25 +301,49 @@ function listingPage(l) {
     }
   }
 
-  const addrBits = l.address || `${l.area}, Lucknow`;
-  const acts = [];
-  if (isEvent && l.book_url && safeUrl(l.book_url)) acts.push(`<a class="qi-btn primary" href="${esc(l.book_url)}" target="_blank" rel="noopener sponsored">${ICON.star} Book Tickets</a>`);
-  if (phone) acts.push(`<a class="qi-btn primary" href="tel:${esc(phone)}">${ICON.phone} Call Now</a>`);
-  if (wa) acts.push(`<a class="qi-btn wa" href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener">${ICON.chat} WhatsApp</a>`);
-  acts.push(`<a class="qi-btn" href="${esc(mapLink)}" target="_blank" rel="noopener">${ICON.pin} Directions</a>`);
-  if (l.website && safeUrl(l.website)) acts.push(`<a class="qi-btn" href="${esc(l.website)}" target="_blank" rel="noopener nofollow">${ICON.globe} Website</a>`);
-
-  const facts = [];
-  facts.push(`<div class="qi-fact"><span class="qi-ic">${ICON.pin}</span><div><small>Address</small><b>${esc(addrBits)}</b></div></div>`);
-  if (l.hours) facts.push(`<div class="qi-fact"><span class="qi-ic">${ICON.clock}</span><div><small>Timings</small><b>${esc(l.hours)}</b></div>${isEvent ? '' : (l.open === false ? '<span class="qi-tag closed">Closed</span>' : '<span class="qi-tag open">Open</span>')}</div>`);
-  if (isEvent && l.date) facts.push(`<div class="qi-fact"><span class="qi-ic">${ICON.clock}</span><div><small>Event date</small><b>${esc(l.date)}</b></div><span class="qi-tag ${l.free ? 'open' : 'paid'}">${l.free ? 'Free entry' : 'Ticketed'}</span></div>`);
-  if (phone) facts.push(`<div class="qi-fact"><span class="qi-ic">${ICON.phone}</span><div><small>Phone</small><b><a href="tel:${esc(phone)}">${esc(l.phone)}</a></b></div></div>`);
-
-  const cards = [];
-  if (l.highlights.length) cards.push(`<div class="qi-card"><h4>${ICON.check} Highlights</h4><ul class="qi-list">${l.highlights.map((h) => `<li>${ICON.check}<span>${esc(h)}</span></li>`).join('')}</ul></div>`);
-  cards.push(`<div class="qi-card"><h4>${ICON.star} Reviews</h4><div class="qi-rate"><div class="qi-stars" aria-hidden="true">★★★★★</div><p>Been here? Share your experience and help others.</p><a class="qi-btn" href="#reviews">Rate &amp; Review</a></div></div>`);
-  cards.push(`<div class="qi-card qi-map"><h4>${ICON.pin} Location</h4><iframe src="https://www.google.com/maps?q=${encodeURIComponent(mapQ)}&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map of ${esc(l.title)}"></iframe><a class="qi-link" href="${esc(mapLink)}" target="_blank" rel="noopener">Open in Google Maps &rarr;</a></div>`);
-  const quick = `<section class="qi"><div class="qi-actions">${acts.join('')}</div><div class="qi-facts">${facts.join('')}</div><div class="qi-grid">${cards.join('')}</div></section>`;
+  const host = (u) => String(u).replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/$/, '');
+  const webHtml = l.website && safeUrl(l.website) ? `<a href="${esc(l.website)}" target="_blank" rel="noopener nofollow">${esc(host(l.website))}</a>` : '';
+  const emailHtml = l.email ? `<a href="mailto:${esc(l.email)}">${esc(l.email)}</a>` : '';
+  const waLink = wa ? `<a class="li-wa" href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener">WhatsApp</a>` : '';
+  const contactHtml = phone ? `<a href="tel:${esc(phone)}">${esc(l.phone)}</a>${waLink ? ' · ' + waLink : ''}` : waLink;
+  const socialHtml = [['social_instagram', 'Instagram'], ['social_facebook', 'Facebook'], ['social_youtube', 'YouTube'], ['social_x', 'X']]
+    .filter(([k]) => l[k] && safeUrl(l[k])).map(([k, n]) => `<a href="${esc(l[k])}" target="_blank" rel="noopener nofollow">${n}</a>`).join(' · ');
+  const locHtml = esc(l.address || `${l.area}, Lucknow`);
+  const fv = String(l.food_type || '');
+  const dots = !fv ? '' : (/&|both|and/i.test(fv) ? '<i class="li-dot v"></i><i class="li-dot nv"></i>' : (/non/i.test(fv) ? '<i class="li-dot nv"></i>' : '<i class="li-dot v"></i>'));
+  const foodHtml = fv ? `${dots}${esc(fv)}` : '';
+  const volHtml = l.volunteer_url && safeUrl(l.volunteer_url) ? `<a href="${esc(l.volunteer_url)}" target="_blank" rel="noopener">Join as volunteer</a>` : '';
+  const R = (k, v) => (v ? [k, v] : null);
+  const rowsByType = {
+    events: [R('Date', esc(l.date)), R('Timing', esc(l.event_time || l.hours)), R('Place', esc(l.venue) || locHtml), R('Nearby', esc(l.nearby)), R('Event category', esc(l.event_category)),
+      R('Entry', l.free ? 'Free entry' : (l.book_url ? 'Ticketed' : '')), R('Contact', contactHtml), R('Address', l.venue && l.address ? esc(l.address) : ''), R('Social media', socialHtml)],
+    hotel: [R('Hotel category', esc(l.star_category)), R('Opening time', esc(l.hours)), R('Website', webHtml), R('Email', emailHtml), R('Contact', contactHtml), R('Location', locHtml), R('Social media', socialHtml)],
+    restaurant: [R('Food type', foodHtml), R('Category', esc(l.restaurant_category)), R('Cuisine', esc(l.cuisine)), R('Opening time', esc(l.hours)), R('Website', webHtml), R('Email', emailHtml), R('Contact', contactHtml), R('Location', locHtml), R('Social media', socialHtml)],
+    place: [R('Ticket price', esc(l.ticket_price)), R('Opening time', esc(l.hours)), R('Location', locHtml), R('Category', esc(l.place_category)), R('Contact', contactHtml), R('Website', webHtml)],
+    doctor: [R('Speciality', esc(l.speciality)), R('Qualification', esc(l.qualification)), R('Fees', esc(l.fees)), R('Timings', esc(l.hours)), R('Contact', contactHtml), R('Email', emailHtml), R('Website', webHtml), R('Location', locHtml), R('Social media', socialHtml)],
+    ngo: [R('Focus area', esc(l.focus_area)), R('Registration no.', esc(l.reg_no)), R('Timings', esc(l.hours)), R('Contact', contactHtml), R('Email', emailHtml), R('Website', webHtml), R('Location', locHtml), R('Social media', socialHtml), R('Volunteer', volHtml)],
+    generic: [R('Timings', esc(l.hours)), R('Contact', contactHtml), R('Email', emailHtml), R('Website', webHtml), R('Location', locHtml), R('Social media', socialHtml)],
+  };
+  const rowsHtml = (rowsByType[type] || rowsByType.generic).filter(Boolean).map(([k, v]) => `<div class="li-row"><span class="li-k">${k}</span><span class="li-v">${v}</span></div>`).join('');
+  const bookLabel = { events: 'Book Now', hotel: 'Book Now', restaurant: 'Book Table', place: 'Book Tickets', doctor: 'Book Appointment', ngo: 'Donate Now' }[type] || 'Book Now';
+  const bookUrl = type === 'ngo' ? (l.donate_url || l.book_url) : l.book_url;
+  const hasBook = !!(bookUrl && safeUrl(bookUrl));
+  const btns = [
+    hasBook ? `<a class="li-btn pri" href="${esc(bookUrl)}" target="_blank" rel="noopener sponsored">${bookLabel}</a>` : '',
+    phone ? `<a class="li-btn${hasBook ? '' : ' pri'}" href="tel:${esc(phone)}">Call</a>` : '',
+    `<a class="li-btn" href="${esc(mapLink)}" target="_blank" rel="noopener">Directions</a>`,
+  ].filter(Boolean).join('');
+  const hlHtml = l.highlights.length ? `<ul class="li-hl">${l.highlights.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>` : '';
+  const quick = `<section class="li"><div class="li-actions">${btns}</div><div class="li-grid"><div class="li-card"><h3>Details</h3>${rowsHtml}${hlHtml}</div><div class="li-card li-map"><h3>Map</h3><iframe src="https://www.google.com/maps?q=${encodeURIComponent(mapQ)}&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map of ${esc(l.title)}"></iframe></div></div></section>`;
+  const tb = [];
+  if (type === 'hotel' && l.star_category) tb.push(`★ ${esc(l.star_category)}`);
+  if (type === 'restaurant' && fv) tb.push(`${dots}${esc(fv)}`);
+  if (type === 'events') { if (l.event_category) tb.push(esc(l.event_category)); if (l.date) tb.push(esc(l.date)); if (l.free) tb.push('Free entry'); }
+  if (type === 'place' && l.place_category) tb.push(esc(l.place_category));
+  if (type === 'doctor' && l.speciality) tb.push(esc(l.speciality));
+  if (type === 'ngo' && l.focus_area) tb.push(esc(l.focus_area));
+  const typeBadges = tb.map((x) => ` <span class="ls-badge">${x}</span>`).join('');
+  const vote = isEvent ? `<div class="ev-vote" data-post-id="${esc(l.slug)}"><span class="ev-q">Are you going?</span><button type="button" class="ev-btn" data-v="i">Interested <b class="ev-n"></b></button><button type="button" class="ev-btn" data-v="n">Not interested <b class="ev-n"></b></button></div>` : '';
 
   const chips = l.tags.length ? `<div class="cp-facilities">${l.tags.map((t) => `<span class="cp-chip">${ICON.check}${esc(t)}</span>`).join('')}</div>` : '';
   const lead = l.about ? `<p class="cp-lead">${esc(l.about)}</p>` : '';
@@ -325,13 +351,14 @@ function listingPage(l) {
 
   const post = `${adBlock(l)}
 <div class="single-post">
-  <span class="cat-badge"><a href="/category/${slugify(l.cat)}/" style="color:inherit">${esc(l.cat)}</a></span>${areaFor(l.area) ? ` <span class="cat-badge"><a href="/area/${areaFor(l.area).slug}/" style="color:inherit">${PIN_SM} ${esc(l.area)}</a></span>` : ''}
+  <span class="cat-badge"><a href="/category/${slugify(l.cat)}/" style="color:inherit">${esc(l.cat)}</a></span>${areaFor(l.area) ? ` <span class="cat-badge"><a href="/area/${areaFor(l.area).slug}/" style="color:inherit">${PIN_SM} ${esc(l.area)}</a></span>` : ''}${typeBadges}
   <h1>${esc(l.title)}</h1>
   <div class="lc-rate-summary-bar" data-post-id="${esc(l.slug)}">
     <span class="lc-rate-avg">&#9733; <span class="lc-avg-val">&#8211;</span></span>
     <span class="lc-rate-count">(<span class="lc-count-val">0</span> ratings)</span>
     <a class="lc-jump-reviews" href="#reviews">Read reviews &#8595;</a>
   </div>
+  ${vote}
   <div class="post-body">
     <div class="cp-post">
 ${hero}
@@ -357,7 +384,7 @@ ${hero}
   const hero0 = imgs[0];
   const ld = {
     '@context': 'https://schema.org',
-    '@type': isEvent ? 'Event' : 'LocalBusiness',
+    '@type': { events: 'Event', hotel: 'Hotel', restaurant: 'Restaurant', place: 'TouristAttraction', doctor: 'MedicalBusiness', ngo: 'NGO' }[type] || 'LocalBusiness',
     name: l.title,
     description: trunc(strip(l.about || l.description || ''), 300),
     url: SITE_URL + url,
@@ -626,8 +653,9 @@ copyDir(path.join(ROOT, 'public'), DIST);              // favicon.ico, verificat
 let app = fs.readFileSync(path.join(DIST, 'assets/app.js'), 'utf8');
 app = app.replace(/^var CATS=\[.*\];\s*$/m, 'var CATS=' + JSON.stringify(cats.map((c) => ({ ic: c.ic, label: c.label }))) + ';');
 app = app.replace(/^var AREAS=\[.*\];\s*$/m, 'var AREAS=' + JSON.stringify(areasData) + ';');
-if (site.category_order && site.category_order.length) app = app.replace(/^var LC_ORDER=\[.*\];\s*$/m, 'var LC_ORDER=' + JSON.stringify(site.category_order) + ';');
+{ const ord = (site.category_order || []).filter((x) => cats.some((c) => c.label === x)); const full = [...ord, ...cats.map((c) => c.label).filter((x) => !ord.includes(x))]; app = app.replace(/^var LC_ORDER=\[.*\];\s*$/m, 'var LC_ORDER=' + JSON.stringify(full) + ';'); }
 app = app.replace(/var POP_AREAS=\[[\s\S]*?\];/, 'var POP_AREAS=' + JSON.stringify(areas.slice(0, 8).map((a, i) => ({ ic: ['🏛️', '🏙️', '🌆', '🏘️', '🕌', '🛍️', '🚉', '🏡'][i], n: a.name, c: [a.pins[0] ? 'PIN ' + a.pins[0] : '', areaListings(a).length ? areaListings(a).length + ' listing' + (areaListings(a).length === 1 ? '' : 's') : ''].filter(Boolean).join(' · ') || 'Lucknow', href: '/area/' + a.slug + '/' }))) + ';');
+app = app.replace(/behavior:\s*'smooth'/g, "behavior:'auto'").replace('lcHeroTimer=setInterval(', 'lcHeroTimer=0&&setInterval(');
 fs.writeFileSync(path.join(DIST, 'assets/app.js'), app);
 
 write('index.html', homePage());

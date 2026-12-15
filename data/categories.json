@@ -2,23 +2,33 @@
   "categories": [
     {
       "label": "Events",
-      "icon": "🎉"
+      "icon": "🎉",
+      "type": "events"
     },
     {
       "label": "Places to Visit",
-      "icon": "📍"
+      "icon": "📍",
+      "type": "place"
     },
     {
       "label": "Hotels",
-      "icon": "🏨"
+      "icon": "🏨",
+      "type": "hotel"
     },
     {
       "label": "Restaurants",
-      "icon": "🍛"
+      "icon": "🍛",
+      "type": "restaurant"
     },
     {
       "label": "Doctors",
-      "icon": "🩺"
+      "icon": "🩺",
+      "type": "doctor"
+    },
+    {
+      "label": "NGO",
+      "icon": "🤝",
+      "type": "ngo"
     }
   ]
 }

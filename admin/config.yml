@@ -27,8 +27,8 @@ collections:
     summary: "{{title}} — {{cat}} · {{area}}"
     sortable_fields: ["title", "cat", "area", "created"]
     fields:
-      - { label: "Business / Place name", name: title, widget: string }
-      - { label: "URL slug (optional, small letters-with-hyphens, e.g. sharma-chai)", name: slug, widget: string, required: false, hint: "Final link will be lucknowcity.in/listing/YOUR-SLUG/ . Leave empty to use the file name." }
+      - { label: "Name (Business / Hotel / Event / Attraction / NGO name)", name: title, widget: string }
+      - { label: "URL slug (optional, small letters-with-hyphens)", name: slug, widget: string, required: false, hint: "Final link will be lucknowcity.in/listing/YOUR-SLUG/ . Leave empty to use the file name." }
       - label: "Category"
         name: cat
         widget: relation
@@ -45,33 +45,61 @@ collections:
         search_fields: ["areas.*.name"]
         value_field: "areas.*.name"
         display_fields: ["areas.*.name"]
-      - { label: "Main photo (image URL)", name: image, widget: string, required: false, hint: "Direct image link, e.g. https://example.com/photo.jpg (must end in .jpg / .png / .webp)" }
+      - { label: "Main photo (image URL)", name: image, widget: string, required: false, hint: "Direct image link, e.g. https://example.com/photo.jpg" }
       - { label: "More photos (image URLs)", name: gallery, widget: list, required: false, hint: "Add one image URL per row", field: { label: "Image URL", name: image, widget: string } }
       - { label: "Short description (1-2 lines)", name: about, widget: text, required: false }
       - { label: "Full description (select text and click the LINK button to add a hyperlink)", name: description, widget: markdown, required: false, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list] }
-      - { label: "Phone", name: phone, widget: string, required: false }
+      # ---------- EVENTS ----------
+      - { label: "EVENTS: Date (e.g. 18 Dec 2026)", name: date, widget: string, required: false, condition: { field: cat, value: "Events" } }
+      - { label: "EVENTS: Timing (e.g. 7:00 PM onwards)", name: event_time, widget: string, required: false, condition: { field: cat, value: "Events" } }
+      - { label: "EVENTS: Place / Venue name", name: venue, widget: string, required: false, condition: { field: cat, value: "Events" } }
+      - { label: "EVENTS: Nearby (landmark)", name: nearby, widget: string, required: false, condition: { field: cat, value: "Events" } }
+      - { label: "EVENTS: Event category", name: event_category, widget: select, required: false, options: ["Music", "Concert", "Comedy", "Cultural", "Festival", "Sports", "Food", "Workshop", "Exhibition", "Religious", "Kids", "Other"], condition: { field: cat, value: "Events" } }
+      - { label: "EVENTS: Free entry?", name: free, widget: boolean, default: false, required: false, condition: { field: cat, value: "Events" } }
+      # ---------- HOTELS ----------
+      - { label: "HOTELS: Hotel category", name: star_category, widget: select, required: false, options: ["1 Star", "2 Star", "3 Star", "4 Star", "5 Star", "Budget", "Boutique", "Resort", "Homestay"], condition: { field: cat, value: "Hotels" } }
+      # ---------- RESTAURANTS ----------
+      - { label: "RESTAURANTS: Food type", name: food_type, widget: select, required: false, options: ["Veg", "Non-Veg", "Veg & Non-Veg"], condition: { field: cat, value: "Restaurants" } }
+      - { label: "RESTAURANTS: Restaurant category", name: restaurant_category, widget: select, required: false, options: ["Fine Dining", "Casual Dining", "Cafe", "Fast Food", "Street Food", "Dhaba", "Bakery & Sweets", "Cloud Kitchen", "Other"], condition: { field: cat, value: "Restaurants" } }
+      - { label: "RESTAURANTS: Cuisine (e.g. Mughlai, Chinese)", name: cuisine, widget: string, required: false, condition: { field: cat, value: "Restaurants" } }
+      # ---------- PLACES TO VISIT ----------
+      - { label: "PLACES: Ticket price (e.g. Rs 25 / Free)", name: ticket_price, widget: string, required: false, condition: { field: cat, value: "Places to Visit" } }
+      - { label: "PLACES: Category", name: place_category, widget: select, required: false, options: ["Heritage", "Monument", "Temple", "Park", "Museum", "Market", "Zoo", "Garden", "Other"], condition: { field: cat, value: "Places to Visit" } }
+      # ---------- DOCTORS ----------
+      - { label: "DOCTORS: Speciality", name: speciality, widget: string, required: false, condition: { field: cat, value: "Doctors" } }
+      - { label: "DOCTORS: Qualification", name: qualification, widget: string, required: false, condition: { field: cat, value: "Doctors" } }
+      - { label: "DOCTORS: Fees", name: fees, widget: string, required: false, condition: { field: cat, value: "Doctors" } }
+      # ---------- NGO ----------
+      - { label: "NGO: Focus area (e.g. Education, Health)", name: focus_area, widget: string, required: false, condition: { field: cat, value: "NGO" } }
+      - { label: "NGO: Registration no. (if any)", name: reg_no, widget: string, required: false, condition: { field: cat, value: "NGO" } }
+      - { label: "NGO: Donate link", name: donate_url, widget: string, required: false, condition: { field: cat, value: "NGO" } }
+      - { label: "NGO: Volunteer link", name: volunteer_url, widget: string, required: false, condition: { field: cat, value: "NGO" } }
+      # ---------- COMMON CONTACT ----------
+      - { label: "Opening time / Timings (e.g. 10 AM - 7 PM)", name: hours, widget: string, required: false }
+      - { label: "Location / Address", name: address, widget: string, required: false }
+      - { label: "Contact number", name: phone, widget: string, required: false }
       - { label: "WhatsApp number (with 91)", name: whatsapp, widget: string, required: false }
-      - { label: "Full address", name: address, widget: string, required: false }
-      - { label: "Opening hours", name: hours, widget: string, required: false }
-      - { label: "Website", name: website, widget: string, required: false }
+      - { label: "Email (if available)", name: email, widget: string, required: false }
+      - { label: "Website (if available)", name: website, widget: string, required: false }
+      - { label: "Book Now / Booking link (Book Table, Book Appointment, Tickets...)", name: book_url, widget: string, required: false, hint: "Your affiliate or booking link. The button name changes automatically by category." }
+      - { label: "Instagram link", name: social_instagram, widget: string, required: false }
+      - { label: "Facebook link", name: social_facebook, widget: string, required: false }
+      - { label: "YouTube link", name: social_youtube, widget: string, required: false }
+      - { label: "X (Twitter) link", name: social_x, widget: string, required: false }
       - { label: "Google Maps link (optional)", name: maps_url, widget: string, required: false }
-      - { label: "Tags (e.g. Biryani, AC, Parking)", name: tags, widget: list, required: false }
+      - { label: "Map search text (optional)", name: map_query, widget: string, required: false, hint: "Only if the map is not showing the right place" }
+      - { label: "Tags (e.g. Parking, AC, Wi-Fi)", name: tags, widget: list, required: false }
       - { label: "Highlights (short points)", name: highlights, widget: list, required: false }
-      - { label: "Open now?", name: open, widget: boolean, default: true }
       - { label: "Featured (show first)", name: featured, widget: boolean, default: false, required: false }
       - { label: "Show in homepage slider", name: slider, widget: boolean, default: false, required: false }
       - { label: "Hide (draft)", name: draft, widget: boolean, default: false, required: false }
       - { label: "Date added", name: created, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false }
-      - { label: "EVENTS ONLY: event date (e.g. 18 Dec 2026)", name: date, widget: string, required: false }
-      - { label: "EVENTS ONLY: free entry?", name: free, widget: boolean, default: false, required: false }
-      - { label: "EVENTS ONLY: ticket link", name: book_url, widget: string, required: false }
       - { label: "AD banner image URL for this page (optional, 1200x250)", name: ad_image, widget: string, required: false, hint: "Leave empty to use the site-wide ad" }
       - { label: "AD click link (optional)", name: ad_link, widget: string, required: false }
       - { label: "SIDEBAR AD image URL for this listing (optional, 300x250)", name: side_ad_image, widget: string, required: false, hint: "Leave empty to use the site-wide sidebar ads" }
       - { label: "SIDEBAR AD click link (optional)", name: side_ad_link, widget: string, required: false }
       - { label: "SEO title (optional)", name: meta_title, widget: string, required: false }
       - { label: "SEO description (optional)", name: meta_desc, widget: text, required: false }
-
   # ------------------------------------------------ BLOG
   - name: blog
     label: "Blog Posts"
@@ -127,6 +155,7 @@ collections:
             fields:
               - { label: "Name", name: label, widget: string }
               - { label: "Emoji icon", name: icon, widget: string }
+              - { label: "Page layout type", name: type, widget: select, required: false, options: ["events","hotel","place","restaurant","doctor","ngo","generic"], hint: "Decides which details are shown on the listing page. New categories: use generic." }
       - name: areas
         label: "Areas (map page + PIN code)"
         file: data/areas.json
