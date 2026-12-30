@@ -1,0 +1,311 @@
+{
+  "groups": [
+    {
+      "name": "Heritage & Monuments",
+      "c1": "#b8406b",
+      "c2": "#5f1a38"
+    },
+    {
+      "name": "Parks & Nature",
+      "c1": "#2f9a62",
+      "c2": "#103f2a"
+    },
+    {
+      "name": "Museums & Science",
+      "c1": "#3a6fd0",
+      "c2": "#12306f"
+    },
+    {
+      "name": "Temples & Religious",
+      "c1": "#8a58c2",
+      "c2": "#35195f"
+    },
+    {
+      "name": "Markets & Leisure",
+      "c1": "#6a7482",
+      "c2": "#23282f"
+    }
+  ],
+  "places": [
+    {
+      "name": "Bara Imambara",
+      "short": "BARA IMAMBARA",
+      "desc": "Famous for its grand architecture and Bhool Bhulaiya.",
+      "group": 0,
+      "slug": "bara-imambara"
+    },
+    {
+      "name": "Chhota Imambara",
+      "short": "CHHOTA IMAMBARA",
+      "desc": "Beautiful chandeliers and royal interiors.",
+      "group": 0,
+      "slug": "chota-imambara"
+    },
+    {
+      "name": "Rumi Darwaza",
+      "short": "RUMI DARWAZA",
+      "desc": "Iconic Awadhi gateway.",
+      "group": 0,
+      "slug": "rumi-darwaza"
+    },
+    {
+      "name": "British Residency",
+      "short": "BRITISH RESIDENCY",
+      "desc": "Historic site associated with the 1857 uprising.",
+      "group": 0,
+      "slug": "british-residency"
+    },
+    {
+      "name": "Husainabad Clock Tower",
+      "short": "CLOCK TOWER",
+      "desc": "Famous heritage clock tower.",
+      "group": 0,
+      "slug": "husainabad-clock-tower"
+    },
+    {
+      "name": "Satkhanda",
+      "short": "SATKHANDA",
+      "desc": "Historic unfinished watchtower.",
+      "group": 0,
+      "slug": ""
+    },
+    {
+      "name": "Chattar Manzil",
+      "short": "CHATTAR MANZIL",
+      "desc": "Beautiful Nawabi-era palace.",
+      "group": 0,
+      "slug": ""
+    },
+    {
+      "name": "Kaiserbagh Palace",
+      "short": "KAISERBAGH PALACE",
+      "desc": "Royal architectural heritage.",
+      "group": 0,
+      "slug": ""
+    },
+    {
+      "name": "Dilkusha Kothi",
+      "short": "DILKUSHA KOTHI",
+      "desc": "Historic European-style building.",
+      "group": 0,
+      "slug": ""
+    },
+    {
+      "name": "Sikandar Bagh",
+      "short": "SIKANDAR BAGH",
+      "desc": "Historic garden associated with 1857.",
+      "group": 0,
+      "slug": ""
+    },
+    {
+      "name": "Janeshwar Mishra Park",
+      "short": "JANESHWAR MISHRA PARK",
+      "desc": "Huge green park with cycling and boating.",
+      "group": 1,
+      "slug": "janeshwar-mishra-park"
+    },
+    {
+      "name": "Dr. B. R. Ambedkar Memorial Park",
+      "short": "AMBEDKAR PARK",
+      "desc": "Impressive architecture and beautiful surroundings.",
+      "group": 1,
+      "slug": "ambedkar-memorial-park"
+    },
+    {
+      "name": "Dr. Ram Manohar Lohia Park",
+      "short": "LOHIA PARK",
+      "desc": "Peaceful garden and walking area.",
+      "group": 1,
+      "slug": "lohia-park"
+    },
+    {
+      "name": "Begum Hazrat Mahal Park",
+      "short": "BEGUM HAZRAT MAHAL",
+      "desc": "Green space in central Lucknow.",
+      "group": 1,
+      "slug": ""
+    },
+    {
+      "name": "Gomti Riverfront Park",
+      "short": "GOMTI RIVERFRONT",
+      "desc": "Great for evening walks and sunset views.",
+      "group": 1,
+      "slug": ""
+    },
+    {
+      "name": "Gautam Buddha Park",
+      "short": "BUDDHA PARK",
+      "desc": "Relaxing park for families.",
+      "group": 1,
+      "slug": ""
+    },
+    {
+      "name": "Kukrail Reserve Forest",
+      "short": "KUKRAIL FOREST",
+      "desc": "Nature, greenery and outdoor activities.",
+      "group": 1,
+      "slug": ""
+    },
+    {
+      "name": "Globe Park",
+      "short": "GLOBE PARK",
+      "desc": "Small recreational park.",
+      "group": 1,
+      "slug": ""
+    },
+    {
+      "name": "Shaheed Smarak",
+      "short": "SHAHEED SMARAK",
+      "desc": "Memorial and riverside surroundings.",
+      "group": 1,
+      "slug": ""
+    },
+    {
+      "name": "Hathi Park",
+      "short": "HATHI PARK",
+      "desc": "Family-friendly recreational spot.",
+      "group": 1,
+      "slug": ""
+    },
+    {
+      "name": "State Museum Lucknow",
+      "short": "STATE MUSEUM",
+      "desc": "Historical artefacts, sculptures and paintings.",
+      "group": 2,
+      "slug": ""
+    },
+    {
+      "name": "Indira Gandhi Planetarium",
+      "short": "PLANETARIUM",
+      "desc": "Interesting astronomy shows.",
+      "group": 2,
+      "slug": ""
+    },
+    {
+      "name": "Regional Science City",
+      "short": "SCIENCE CITY",
+      "desc": "Science exhibitions and interactive activities.",
+      "group": 2,
+      "slug": ""
+    },
+    {
+      "name": "1857 Memorial Museum",
+      "short": "1857 MUSEUM",
+      "desc": "Learn about the 1857 uprising.",
+      "group": 2,
+      "slug": ""
+    },
+    {
+      "name": "Husainabad Picture Gallery",
+      "short": "PICTURE GALLERY",
+      "desc": "Historical portraits and artwork.",
+      "group": 2,
+      "slug": ""
+    },
+    {
+      "name": "Mankameshwar Temple",
+      "short": "MANKAMESHWAR",
+      "desc": "Famous Lord Shiva temple.",
+      "group": 3,
+      "slug": ""
+    },
+    {
+      "name": "Hanuman Setu Temple",
+      "short": "HANUMAN SETU",
+      "desc": "Popular Hanuman temple.",
+      "group": 3,
+      "slug": ""
+    },
+    {
+      "name": "Chandrika Devi Temple",
+      "short": "CHANDRIKA DEVI",
+      "desc": "Famous temple near Lucknow.",
+      "group": 3,
+      "slug": "chandrika-devi-temple"
+    },
+    {
+      "name": "Shah Najaf Imambara",
+      "short": "SHAH NAJAF",
+      "desc": "Beautiful historical religious monument.",
+      "group": 3,
+      "slug": ""
+    },
+    {
+      "name": "ISKCON Temple",
+      "short": "ISKCON TEMPLE",
+      "desc": "Peaceful Krishna temple.",
+      "group": 3,
+      "slug": ""
+    },
+    {
+      "name": "Hazratganj Market",
+      "short": "HAZRATGANJ",
+      "desc": "Shopping, cafés and food.",
+      "group": 4,
+      "slug": ""
+    },
+    {
+      "name": "Aminabad Market",
+      "short": "AMINABAD",
+      "desc": "Traditional shopping and street food.",
+      "group": 4,
+      "slug": ""
+    },
+    {
+      "name": "Chowk Market",
+      "short": "CHOWK MARKET",
+      "desc": "Famous for Chikankari and local food.",
+      "group": 4,
+      "slug": ""
+    },
+    {
+      "name": "Janpath Market",
+      "short": "JANPATH",
+      "desc": "Clothing, accessories and shopping.",
+      "group": 4,
+      "slug": ""
+    },
+    {
+      "name": "Fun Republic Mall",
+      "short": "FUN REPUBLIC",
+      "desc": "Shopping, movies and entertainment.",
+      "group": 4,
+      "slug": ""
+    },
+    {
+      "name": "Phoenix Palassio Mall",
+      "short": "PALASSIO MALL",
+      "desc": "Premium shopping and entertainment.",
+      "group": 4,
+      "slug": ""
+    },
+    {
+      "name": "Marine Drive Lucknow",
+      "short": "MARINE DRIVE",
+      "desc": "Popular evening hangout spot.",
+      "group": 4,
+      "slug": ""
+    },
+    {
+      "name": "Dream World Amusement Park",
+      "short": "DREAM WORLD",
+      "desc": "Rides and family entertainment.",
+      "group": 4,
+      "slug": ""
+    },
+    {
+      "name": "Nawab Wajid Ali Shah Zoological Garden",
+      "short": "LUCKNOW ZOO",
+      "desc": "Zoo, toy train and family activities.",
+      "group": 4,
+      "slug": "lucknow-zoo"
+    },
+    {
+      "name": "La Martiniere College (Constantia)",
+      "short": "LA MARTINIERE",
+      "desc": "Famous historical building and architecture; access to the campus may be restricted.",
+      "group": 4,
+      "slug": ""
+    }
+  ]
+}

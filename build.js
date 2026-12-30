@@ -179,7 +179,7 @@ const FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com"><link 
 
 const TOPBAR = `<div class="topbar"><div class="tb-in"><span class="tb-l"><i>●</i> Lucknow&#39;s trusted local directory &nbsp;·&nbsp; Free listing for every business</span><span class="tb-r"><a href="/blog/">Blog</a><a href="/contact/">Advertise</a><a href="#" onclick="openListBiz();return false">+ List your business</a></span></div></div>`;
 
-function layout({ title, desc, canonical, body, head = '', ogImage = '', noindex = false, type = 'website', keywords = '', published = '' }) {
+function layout({ title, desc, canonical, body, head = '', ogImage = '', noindex = false, type = 'website', keywords = '', published = '', bodyClass = '', scripts = '' }) {
   const url = SITE_URL + canonical;
   const img = ogImage || site.og_image || '';
   const imgAbs = img && !/^https?:/.test(img) ? SITE_URL + img : img;
@@ -207,22 +207,56 @@ ${FONTS}
 ${head}
 ${site.analytics_id ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${esc(site.analytics_id)}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${esc(site.analytics_id)}');</script>` : ''}
 </head>
-<body>
+<body${bodyClass ? ` class="${bodyClass}"` : ''}>
 ${T.nav}
 ${body}
 ${T.footer}
 ${T.popups}
 <script type="module" src="/assets/firebase-init.js"></script>
 <script src="/assets/app.js"></script>
+${scripts}
 </body>
 </html>
 `;
 }
 
+
+/* ------------------------------------------------------------------ home: places carousel */
+const PLACES_DATA = exists('data/places-carousel.json') ? readJSON('data/places-carousel.json') : { groups: [], places: [] };
+const PLACES = PLACES_DATA.places || [];
+function placesHero() {
+  const groups = PLACES_DATA.groups && PLACES_DATA.groups.length ? PLACES_DATA.groups : [{ name: 'Places', c1: '#b8406b', c2: '#5f1a38' }];
+  const has = (slug) => slug && listings.some((l) => l.slug === slug);
+  const info = (p) => (has(p.slug) ? { href: `/listing/${p.slug}/`, cta: 'View Details' } : { href: '/category/places-to-visit/', cta: 'See all places' });
+  const card = (p, i) => {
+    const g = groups[p.group] || groups[0];
+    const label = String(p.short || p.name);
+    const longest = Math.max(...label.split(/\s+/).map((w) => w.length));
+    const fs = longest <= 4 ? 3 : longest <= 6 ? 2.3 : longest <= 8 ? 1.7 : longest <= 10 ? 1.45 : 1.2;
+    const it = info(p);
+    const dots = groups.map((_, k) => `<u${k === (p.group || 0) ? ' class="on"' : ''}></u>`).join('');
+    return `<div class="pc-card" tabindex="0" role="link" data-i="${i}" data-name="${esc(p.name)}" data-desc="${esc(p.desc)}" data-href="${esc(it.href)}" data-cta="${esc(it.cta)}" style="--c1:${esc(g.c1)};--c2:${esc(g.c2)};--hue:${((i * 7) % 21 - 10)}deg;--fs:${fs}rem"><i class="pc-bg"></i><i class="pc-spine"></i><span class="pc-top">Lucknow City</span><b class="pc-title">${esc(label.toUpperCase())}</b><i class="pc-line"></i><span class="pc-sub">${esc(g.name)}</span><span class="pc-dots">${dots}</span></div>`;
+  };
+  const first = PLACES[0], f0 = info(first);
+  return `<section class="pc" id="pc" style="--n:${PLACES.length}" aria-label="Places to visit in Lucknow">
+  <div class="pc-stage">
+    <p class="pc-hint">Scroll to browse places</p>
+    <div class="pc-scene" id="pcScene">${PLACES.map(card).join('')}</div>
+    <div class="pc-copy">
+      <h2 id="pcName">${esc(first.name)}</h2>
+      <p id="pcDesc">${esc(first.desc)}</p>
+      <a class="pc-cta" id="pcCta" href="${esc(f0.href)}">${esc(f0.cta)}</a>
+    </div>
+  </div>
+  <ul class="pc-sr">${PLACES.map((p) => `<li><a href="${esc(info(p).href)}">${esc(p.name)}</a> – ${esc(p.desc)}</li>`).join('')}</ul>
+  <noscript><style>.pc-card{visibility:visible!important}</style></noscript>
+</section>`;
+}
+
 /* home -> home sidebar (weather, trending ...); other pages -> their own `side` html, or no sidebar */
 const shell = (main, { home = false, side = '' } = {}) => {
   const sidebar = home ? T.sidebar : side;
-  return `${home ? T.hero : ''}
+  return `${home ? (PLACES.length ? placesHero() + `<div hidden>${T.hero}</div>` : T.hero) : ''}
 <div class="layout${sidebar ? '' : ' no-side'}">
   <div class="main-col" id="mainCol">
 ${main}
@@ -442,7 +476,9 @@ function homePage() {
     title: site.home_title || "LucknowCity.in – Lucknow's Trusted Local Business Directory",
     desc: site.home_description || 'Find the best hotels, restaurants, doctors, hospitals, schools, events and places to visit in Lucknow with ratings, reviews and phone numbers.',
     canonical: '/', body: shell(main, { home: true }),
-    head: `<script type="application/ld+json">${JSON.stringify(ld)}</script>`,
+    bodyClass: PLACES.length ? 'home-dark' : '',
+    scripts: PLACES.length ? '<script src="/assets/places.js"></script>' : '',
+    head: `<script type="application/ld+json">${JSON.stringify(ld)}</script>${PLACES.length ? '<link rel="stylesheet" href="/assets/places.css">' : ''}`,
   });
 }
 
